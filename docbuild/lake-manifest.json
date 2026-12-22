@@ -3,7 +3,7 @@
  "packages":
  [{"type": "path",
    "scope": "",
-   "name": "PalomarTemplate",
+   "name": "OddPerfectABC",
    "manifestFile": "lake-manifest.json",
    "inherited": false,
    "dir": "../",

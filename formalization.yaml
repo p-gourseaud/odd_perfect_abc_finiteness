@@ -1,125 +1,336 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# formalization.yaml v0.4. Replace every TEMPLATE value before submitting.
-# Replace a placeholder list with [] only when its adjacent comment permits it;
-# lists described as required must remain nonempty.
 version: "v0.4"
 
 project:
-  name: "TEMPLATE: name of the formalization"
+  name: "Effective Finiteness of Restricted Odd Perfect Numbers Under the abc Conjecture and an Obstruction to Joint Radical Bounds"
   description: >-
-    TEMPLATE: concise public account of the mathematical content and principal
-    results of the formalization
-  # Required nonempty list of name strings or mappings with a nonempty name.
+    Lean 4 formalization of conditional effective finiteness theorems for
+    restricted odd perfect numbers n = p^α m^2 (with index d = σ(m^2)/p^α and
+    no upper bound on ω(n)) under explicit abc and rational joint radical bound
+    (JointRadicalBound) hypotheses passed as theorem parameters (zero custom
+    axioms), together with an unconditional obstruction theorem for
+    JointRadicalBound. Under effective/standard abc alone (zero exceptional
+    hypersurfaces P = 0): (1) uniform bounds on m < p^α with α >= 9 and
+    p ≡ 5 (mod 12) (K(1/96)^1220, K(1/48)^113 for α >= 13, K(1/24)^121 for
+    α >= 17); (2) effective finiteness for bounded index radical rad(d) <= R
+    and S-smooth index d (all α >= 1); (3) complete effective finiteness of
+    α = 1, ω(d) = 2 with unbounded d, rad(d), and ω(n); (4) explicit radical
+    bounds and effective finiteness for α = 1, ω(d) = 3, e_0 ∈ {1, 4}; and
+    (5) an independent self-contained effective abc bound on α = 1, m < p
+    (n < K(ε)^(48/(6-11ε)) for 0 < ε < 6/11). Under rational JointRadicalBound:
+    (6) uniform closure of all bounded ω(d) <= K_d strata (all α >= 1) and
+    (7) complete closure of α = 5, m < p^5 (and m < p^8) outside explicit
+    nonzero rational polynomial hypersurfaces P = 0. Finally, (8) proves
+    unconditionally that a polynomial exclusion P = 0 is strictly necessary in
+    JointRadicalBound for all k >= 2 (at η = 1/4) and cannot be eliminated by
+    any black-box deduction (via adversarial multiplication by ∏_i (27 X_i - 1)).
   authors:
-    - "TEMPLATE: formalizer name"
-  # Required root licence. Keep this in sync with the Apache-2.0 LICENSE file.
+    - name: "Pierre Gourseaud"
+      github: "p-gourseaud"
+      orcid: "0009-0007-6909-4737"
   license: "Apache-2.0"
-  # Required nonempty list of name strings or mappings with a nonempty name.
-  # For a thin wrapper, name people responsible for this submitted wrapper;
-  # submission authorization separately covers the underlying formalization.
   responsible_maintainers:
-    - "TEMPLATE: person responsible for this formalization"
-
-# Omit repository for an ordinary project: Palomar treats this submitted
-# repository as the substantive proof development. If this repository is only
-# a thin Comparator wrapper, uncomment and pin the actual formalization in this
-# exact shape:
-# repository:
-#   substantive_formalization:
-#     id: "TEMPLATE: owner/repository or https://github.com/owner/repository"
-#     revision: "TEMPLATE: full 40-character lowercase commit SHA"
+    - name: "Pierre Gourseaud"
+      github: "p-gourseaud"
+      orcid: "0009-0007-6909-4737"
 
 classification:
-  # Use 1–2 official arXiv identifiers such as math.LO and 1–8 five-character
-  # MSC 2020 identifiers such as 03B35.
-  arxiv: ["TEMPLATE: official arXiv identifier such as math.LO"]
-  msc2020: ["TEMPLATE: five-character MSC 2020 identifier such as 03B35"]
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11D75", "11D61", "68V20"]
 
 sources:
-  # Sources must be nonempty. Every source needs a title and relationship; the
-  # relationship must be exactly formalizes, adapts, independently-proves,
-  # background, or other.
-  # Choose one result origin:
-  # - For a theorem first presented by this formalization, set one source to
-  #   type: original-proof and relationship: other. All additional source
-  #   relationships must be background or other.
-  # - Otherwise, omit type: original-proof and give at least one source a
-  #   formalizes, adapts, or independently-proves relationship. A new proof of
-  #   a known published result is source-based and uses independently-proves.
-  # Type, authors, contributors, id, location, note, license, and
-  # author_endorsement are optional; remove them when genuinely inapplicable.
-  # Authors are bibliographic authors. Contributors record other source roles,
-  # with one name and free-form role such as editor or problem-proposer.
-  # Type is a concise free-text
-  # description such as article, paper, book, formalization, web post, folklore,
-  # conversation, or other. The exact value original-proof is reserved for the
-  # result-origin declaration described above.
-  # Original-result example:
-  # - title: "TEMPLATE: describe the result first presented here"
-  #   type: original-proof
-  #   relationship: other
-  - title: "TEMPLATE: title of the mathematical source"
+  - title: "p-gourseaud/perfect-number: Effective finiteness of restricted odd perfect numbers under abc and JointRadicalBound obstruction"
     authors:
-      - "TEMPLATE: source author"
-    contributors:
-      - name: "TEMPLATE: source contributor"
-        role: "TEMPLATE: contributor role, for example editor or problem-proposer"
-    id: "TEMPLATE: stable identifier or versioned URL"
-    type: "TEMPLATE: concise source kind, for example article, book, or formalization"
-    location: "TEMPLATE: stable URL or bibliographic location, if available"
-    relationship: "TEMPLATE: formalizes, adapts, independently-proves, background, or other"
-    note: "TEMPLATE: explain relationship or author_endorsement: other; otherwise remove"
-    license: "TEMPLATE: source license or unknown"
-    author_endorsement: "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
+      - "Pierre Gourseaud"
+    id: "https://github.com/p-gourseaud/perfect-number/tree/4052bacd2a9ae9ff846afbbbeb94563521c83ebd"
+    type: other
+    location: >-
+      GitHub Lean 4 repository, commit 4052bacd2a9ae9ff846afbbbeb94563521c83ebd,
+      files strategy/Strategy/Proofs/{LockBProductMiracleAndVoletA,
+      SmallEulerPowerBounds, LockCOmegaTwoComplete,
+      LockCEoOneOmegaThreeB5Complete, LockCOmegaThreeEoFourAllQ0Complete,
+      DrisNarrowBandTight, LockCJointRadical, LockCEoOneAllKComplete,
+      LockBAlphaFiveJointRadical}.lean; also archived in v1.0.0 at
+      https://doi.org/10.5281/zenodo.25443766
+    relationship: adapts
+    license: "Apache-2.0"
+    author_endorsement: participated
+    note: >-
+      Earlier Lean 4 development by Pierre Gourseaud where these conditional
+      abc / JointRadicalBound finiteness theorems and the P = 0 obstruction
+      first appeared. The present repository
+      (p-gourseaud/odd_perfect_abc_finiteness) extracts only their minimal
+      77-module dependency closure (omitting unrelated modules, external
+      submodules, and open-conjecture sorrys) and restates all eight main
+      theorems directly over standard Mathlib definitions (with zero custom
+      definitions in Challenge.lean) for standalone lake comparator and Palomar
+      verification. Literature checked against Euler (1747/1849), Dris (2012),
+      Broughan–Delbourgo–Zhou (2013), Chen–Chen (2014), Brown (2016),
+      Dris–Luca (2016), Gallardo (2022), and Andersen–Nielsen et al. (2022);
+      no claim of exhaustive literature coverage beyond these cited works is
+      made.
+  - title: "The abundancy index of divisors of odd perfect numbers"
+    authors:
+      - "Jose Arnaldo B. Dris"
+    id: "https://arxiv.org/abs/1103.1090"
+    type: paper
+    location: "J. Integer Seq. 15(4) (2012), Article 12.4.4"
+    relationship: background
+    note: "Studies Dris's conjecture p^α < m and the index d = σ(m^2)/p^α."
+  - title: "Improving the Chen and Chen result for odd perfect numbers"
+    authors:
+      - "Kevin A. Broughan"
+      - "Daniel Delbourgo"
+      - "Qizhi Zhou"
+    id: "https://math.colgate.edu/~integers/n39/n39.pdf"
+    type: paper
+    location: "Integers 13 (2013), #A39"
+    relationship: background
+    note: "Rules out specific small-exponent prime-power shapes of the index d."
+  - title: "On the index of an odd perfect number"
+    authors:
+      - "Feng-Juan Chen"
+      - "Yong-Gao Chen"
+    id: "https://doi.org/10.4064/cm136-1-4"
+    type: paper
+    location: "Colloq. Math. 136(1) (2014), 41–49"
+    relationship: background
+    note: "Establishes structural exclusions and lower bounds on the index d."
+  - title: "A note on odd perfect numbers"
+    authors:
+      - "Jose Arnaldo B. Dris"
+      - "Florian Luca"
+    id: "https://arxiv.org/abs/1103.1437"
+    type: paper
+    location: "Fibonacci Quart. 54(4) (2016), 291–295"
+    relationship: background
+    note: >-
+      Proved unconditionally that for any fixed K, there are only finitely many
+      odd perfect numbers with d < K; Theorem 2 here generalizes bounded d to
+      bounded rad(d) <= R and S-smooth index d under the abc conjecture.
+  - title: "A partial proof of a conjecture of Dris"
+    authors:
+      - "Patrick A. Brown"
+    id: "https://arxiv.org/abs/1602.01591"
+    type: paper
+    location: "arXiv:1602.01591 [math.NT] (2016 preprint)"
+    relationship: background
+    note: >-
+      Unformalized preprint proving p < m unconditionally (settling α = 1 of
+      Dris's conjecture); Theorem 5 here provides an independent, self-contained
+      Lean 4 effective abc bound on α = 1, m < p without invoking Brown's
+      preprint.
+  - title: "On the index of odd perfect numbers"
+    authors:
+      - "Luis H. Gallardo"
+    id: "https://math.colgate.edu/~integers/w58/w58.pdf"
+    type: paper
+    location: "Integers 22 (2022), #A58"
+    relationship: background
+    note: "Rules out odd perfect numbers under local conditions on the squarefree part of d."
+  - title: "Odd, spoof perfect factorizations"
+    authors:
+      - "Nickolas Andersen"
+      - "Spencer Durham"
+      - "Michael J. Griffin"
+      - "Jonathan Hales"
+      - "Paul Jenkins"
+      - "Ryan Keck"
+      - "Hankun Ko"
+      - "Grant Molnar"
+      - "Eric Moss"
+      - "Pace P. Nielsen"
+      - "Kyle Niendorf"
+      - "Vandy Tombs"
+      - "Merrill Warnick"
+      - "Dongsheng Wu"
+    id: "https://doi.org/10.1016/j.jnt.2021.07.028"
+    type: paper
+    location: "J. Number Theory 234 (2022), 31–47"
+    relationship: background
+    note: "Background on odd spoof factorizations such as Descartes' spoof 22021 * 3003^2."
 
 related_formalizations:
-  # Remove this field or use [] when none are known.
-  - id: "TEMPLATE: stable URL or identifier for earlier formalization"
-    relationship: "TEMPLATE: builds-on, adapts, independent, supersedes, or other"
-    note: "TEMPLATE: explain the relationship"
+  - id: "https://github.com/p-gourseaud/perfect-number"
+    relationship: adapts
+    note: >-
+      Parent repository by the same author where these proofs first appeared
+      (commit 4052bacd2a9ae9ff846afbbbeb94563521c83ebd). This standalone
+      repository extracts only their minimal 77-module dependency closure and
+      restates all eight main theorems directly over standard Mathlib
+      definitions in Challenge.lean.
+  - id: "https://github.com/p-gourseaud/odd_perfect_radical_pow_eight_tight"
+    relationship: other
+    note: >-
+      Companion standalone unconditional Lean 4 formalization by the same
+      author (registered on Palomar as PALOMAR-2026-12-22-000137) proving the
+      explicit 5/8 radical bounds for perfect numbers.
 
 status:
   scope: >-
-    TEMPLATE: state exactly what is and is not formalized, including any weaker
-    theorem, changed hypotheses, or omitted material.
-  # Count the proof development, excluding Challenge.lean's deliberate sorry.
-  # Replace each count with an unquoted nonnegative integer, for example 0.
-  sorry_count: "TEMPLATE: unquoted nonnegative integer"
-  sorry_in_definitions: "TEMPLATE: unquoted nonnegative integer"
-  axioms: ["TEMPLATE: declaration names, or replace this list with []"]
-  # status.main_results is optional. Add it only when a short curated
-  # project-level list is useful; it need not mirror Comparator declarations.
+    Complete Lean 4 formalization of eight statements expressed directly over
+    standard Mathlib definitions (zero custom definitions in Challenge.lean;
+    zero global axioms): (1) effective abc bounds on m < p^α with α >= 9 and
+    p ≡ 5 (mod 12); (2) effective finiteness for rad(d) <= R and S-smooth d
+    under abc (all α >= 1); (3) complete effective finiteness for α = 1,
+    ω(d) = 2 under abc; (4) explicit radical bounds and effective finiteness
+    for α = 1, ω(d) = 3, e_0 ∈ {1, 4} under abc; (5) self-contained effective
+    abc bound on α = 1, m < p; (6) closure of all bounded ω(d) <= K_d strata
+    (all α >= 1) under rational JointRadicalBound outside five explicit
+    nonzero polynomial loci; (7) closure of α = 5, m < p^5 and m < p^8 under
+    JointRadicalBound outside a nonzero Euler-preimage polynomial locus; and
+    (8) unconditional strict necessity of P = 0 for k >= 2 (η = 1/4) together
+    with adversarial black-box vanishing P ↦ P * ∏_i (27 X_i - 1). All
+    conditional hypotheses are explicit theorem parameters; the odd perfect
+    number conjecture itself remains open and is not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "OddPerfectABC.lock_b_p_mod_three_eq_two"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "OddPerfectABC.bounded_radical_index"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "OddPerfectABC.alpha_one_omega_two_finite"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "OddPerfectABC.alpha_one_omega_three_e0_one_four_finite"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "OddPerfectABC.dris_narrow_band_abc"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "OddPerfectABC.bounded_omega_d_of_joint_radical"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "OddPerfectABC.lock_b_alpha_five_of_joint_radical"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "OddPerfectABC.joint_radical_bound_poly_obstruction"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
 
 automation:
   methods:
-    - method: "TEMPLATE: manual, copilot, agent, autonomous, or other"
-      models: ["TEMPLATE: model names, or replace this list with []"]
-      framework: "TEMPLATE: framework name, or n/a"
-      tool_setup: "TEMPLATE: exact detail, such as AI-assisted, editors, tactics, agents, or other tools used"
+    - method: "agent"
+      models: ["Gemini 4"]
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        Multi-role agentic Lean 4 workflow (proof planning, Python/SymPy
+        counterexample probing, Lean 4 formalization, independent kernel/axiom
+        auditing) gated by Lean v4.37.x compiler checks and lake comparator.
       cost:
-        wall_time: "TEMPLATE: approximate elapsed effort"
-        spend_usd: "TEMPLATE: amount, subscription-based, or not tracked"
-        hardware: "TEMPLATE: local machine, API-only, or other"
-      prompting_notes: "TEMPLATE: representative prompting notes, or n/a"
-  spend_usd: "TEMPLATE: total amount, subscription-based, or not tracked"
-  notes: "TEMPLATE: describe the overall human and automation workflow"
+        wall_time: "several days within parent perfect-number project; ~1 hour for standalone extraction"
+        spend_usd: "subscription-based"
+        hardware: "local Linux workstation + API inference"
+      prompting_notes: >-
+        Iterative development combining classical prerequisites (Euler,
+        Sylvester 105 ∤ n and ω(n) >= 5, Touchard, Acquaah–Konyagin, Nielsen,
+        Kühnel ω(n) >= 6 proved via decide-checked finite tables of candidate
+        prime-factor configurations ruling out the five-prime case and yielding
+        elementary lower bounds m >= 984555 and n >= 10^17, Grün–Perisastri–
+        Norton, Zelinsky–Roberts, Steuerwald/even-exponent exclusions),
+        algebraic tools (multiplicative unit-order arguments in ZMod,
+        Bang–Zsigmondy primitive divisor lemmas, Eisenstein integer descent in
+        Z[ω], p-adic logarithm PadicLog / dual Padic.log LTE criteria,
+        Nagell–Ljunggren and 3-term Goormaghtigh abc engines, decide-checked
+        small modular/arithmetic tables), parametric Euler-abc and Universal
+        Product Miracle coupling, per-component geometric-sum abc bounds,
+        multi-equation JointRadicalBound systems over MvPolynomial (Fin k) Q,
+        and the diagonal 2^(2s) counterexample and adversarial polynomial
+        witness P * ∏_i (27 X_i - 1) for the P = 0 obstruction — all under
+        strict zero-sorry and standard-axiom invariants.
+  spend_usd: "subscription-based"
+  notes: >-
+    Developed by Pierre Gourseaud with substantial AI assistance (Gemini 4 via
+    Antigravity CLI). All proofs are machine-checked by Lean's kernel and
+    independent checkers via lake comparator; statements in Challenge.lean were
+    manually audited against standard Mathlib definitions.
 
 fidelity:
-  divergences: "TEMPLATE: all known divergences from the cited source, or none known"
+  divergences: >-
+    None. All eight advertised statements in Challenge.lean are stated directly
+    over standard Mathlib definitions (Nat.Perfect, Odd, Nat.Prime,
+    Nat.Coprime, Nat.primeFactors, Nat.factorization, ArithmeticFunction.sigma,
+    Finset.prod, Set.Finite, MvPolynomial, Real.rpow) with zero custom
+    definitions and with every conditional hypothesis passed explicitly as a
+    theorem parameter.
 
 review:
-  status: "TEMPLATE: honest review status, for example self-assessed"
-  reviewers:
-    - "TEMPLATE: reviewer name, or none"
-  notes: "TEMPLATE: describe statement audits and mathematical review performed"
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Statement surface (Challenge.lean) audited manually by the author for exact
+    fidelity to the manuscript and standard Mathlib definitions; proofs
+    verified mechanically by Lean's default kernel, NanoDa, and con-ron via
+    lake comparator. No external human peer review yet.
 
 alignment:
-  namespace: "TEMPLATE: project namespace"
+  namespace: "OddPerfectABC"
   statements:
-    - source: "TEMPLATE: source theorem or section"
-      lean: "TEMPLATE: fully qualified Lean declaration"
-      module: "TEMPLATE: Lean module containing the declaration"
-      status: "TEMPLATE: proved, partial, adapted, or other honest description"
-      note: "TEMPLATE: explain the correspondence and any qualifications"
+    - source: "Theorem 1.2: elimination of m < p^α for α >= 9, p ≡ 5 (mod 12) under effective abc"
+      lean: "OddPerfectABC.lock_b_p_mod_three_eq_two"
+      module: "Solution"
+      status: "proved"
+      note: "Explicit uniform bounds K(1/24)^121 (α >= 17), K(1/48)^113 and K(1/24)^576 (α >= 13), and K(1/96)^1220 (α >= 9)."
+    - source: "Theorem 1.3: effective finiteness for bounded index radical rad(d) <= R and S-smooth index d under abc"
+      lean: "OddPerfectABC.bounded_radical_index"
+      module: "Solution"
+      status: "proved"
+      note: "Holds for all α >= 1 and arbitrary ω(n), under both effective abc (explicit bound B) and standard abc (finiteness)."
+    - source: "Theorem 1.4: complete effective finiteness of α = 1, ω(d) = 2 under abc"
+      lean: "OddPerfectABC.alpha_one_omega_two_finite"
+      module: "Solution"
+      status: "proved"
+      note: "No bound on d, rad(d), or ω(n); effective bound under effective abc and finiteness under standard abc."
+    - source: "Theorem 1.5: effective finiteness of α = 1, ω(d) = 3, e_0 ∈ {1, 4} under abc"
+      lean: "OddPerfectABC.alpha_one_omega_three_e0_one_four_finite"
+      module: "Solution"
+      status: "proved"
+      note: "Explicit radical bounds at N = 480 (e_0 = 1) and N ∈ {24, 96} (e_0 = 4), plus effective bounds and finiteness for all q_0 and g >= 1."
+    - source: "Proposition 1.8: independent effective abc bound on α = 1, m < p"
+      lean: "OddPerfectABC.dris_narrow_band_abc"
+      module: "Solution"
+      status: "proved"
+      note: "Self-contained Lean 4 bound n < K(ε)^(48/(6-11ε)) for 0 < ε < 6/11 and explicit specializations without invoking Brown (2016)."
+    - source: "Theorem 1.6(i): closure of ω(d) <= K_d (all α >= 1) under rational JointRadicalBound"
+      lean: "OddPerfectABC.bounded_omega_d_of_joint_radical"
+      module: "Solution"
+      status: "proved"
+      note: "Uniform bound B(K_d) outside five explicit families of nonzero rational polynomials."
+    - source: "Theorem 1.6(ii): closure of α = 5, m < p^5 and m < p^8 under rational JointRadicalBound"
+      lean: "OddPerfectABC.lock_b_alpha_five_of_joint_radical"
+      module: "Solution"
+      status: "proved"
+      note: "Uniform bounds B_5 and B_8 outside a nonzero Euler-preimage polynomial family, with arbitrary ω(d) and ω(n)."
+    - source: "Theorem 1.7: strict necessity and adversarial black-box obstruction of P = 0 for k >= 2"
+      lean: "OddPerfectABC.joint_radical_bound_poly_obstruction"
+      module: "Solution"
+      status: "proved"
+      note: "Unconditional diagonal counterexample at η = 1/4 for k >= 2, and adversarial vanishing witness P * ∏_i (27 X_i - 1)."
 
-acknowledgements: "TEMPLATE: libraries, tools, and people to credit"
+acknowledgements: >-
+  Built on Lean 4, Mathlib, lake comparator, and PalomarRegistry/PalomarTemplate.
+  Thanks to Kim Morrison for feedback encouraging standalone Comparator/Palomar
+  packaging of focused claims.
