@@ -809,10 +809,10 @@ private theorem casB_v_split_and_bounds_ak
   have hrest_pos : 0 < ∏ j ∈ rest, (q j) ^ (2 * e j) := Finset.prod_pos fun j _ ↦ pow_pos (hq_p j).pos _
   exact le_trans hvout_le (le_trans (Nat.le_of_dvd hrest_pos hW_dvd_rest) hrest_sq)
 
-/-- **Thm 3 (MAJOR BREAKTHROUGH — COMPLETE Case B `e₀ = 1` for ALL `k : ℕ`, ALL `g ≥ 1`, ALL `e_j ≥ 1`)**:
-Under `JointRadicalBoundStmt` ALONE (using `stdDPoint` on `Fin k` and `stdDExtraPoint` on `Fin (k + 1)`),
+/-- **Thm 3 (Case B `e₀ = 1` for all `k : ℕ`, all `g ≥ 1`, all `e_j ≥ 1`)**:
+Under `JointRadicalBoundStmt` (using `stdDPoint` on `Fin k` and `stdDExtraPoint` on `Fin (k + 1)`),
 every odd perfect number with `P.α = 1`, `omega P.index = k`, `e₀ = 1`, and `∀ r ∈ V_out, ¬(q₀ ∣ σ(r^(2e_r)))`
-satisfies **`(radical P.index : ℝ) < 2 ^ 44 * M ^ 18 ∧ n < B_fin`**! -/
+satisfies `(radical P.index : ℝ) < 2 ^ 44 * M ^ 18 ∧ n < B_fin`. -/
 theorem lock_c_any_k_e0_one_casB_complete_of_joint_radical
     (hJ : JointRadicalBoundStmt) (k : ℕ) :
     ∃ (Poly_std : MvPolynomial (Fin k) ℚ) (Poly_ext : MvPolynomial (Fin (k + 1)) ℚ)

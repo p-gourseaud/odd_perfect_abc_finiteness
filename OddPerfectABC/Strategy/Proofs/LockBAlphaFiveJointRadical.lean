@@ -4,7 +4,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.Set.Finite.Basic
 public import OddPerfectABC.Assumptions.ExternalConjectures
-public import OddPerfectABC.Strategy.Proofs.LockBAlphaFiveAndPadicTight
+public import OddPerfectABC.Strategy.Proofs.LockBTightBounds
+public import OddPerfectABC.Strategy.Proofs.LockCOmegaGeThreeDeep
 public import OddPerfectABC.Strategy.Proofs.LockCJointRadical
 public import OddPerfectABC.Strategy.Proofs.EvenExponentsObstructions
 
@@ -17,10 +18,9 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Lock B (`α = 5` & `5 ≤ α`) — 3D Breakthrough (`JointRadicalBoundStmt`) & Complete Candidate A (Part A)
+# Lock B (`α = 5` and `5 ≤ α`) — Multi-Equation Joint Radical Closure and Euler Preimages
 
-Complete formalization in Lean 4 (`v4.37.0`, zero `sorry`, zero `axiom`, zero `native_decide`,
-zero `instance` [`IMP-06`], strictly anti-`IMP-12`) of the `T14a.1` breakthroughs on the set of
+Formalization in Lean 4 (zero `sorry`, zero `axiom`, zero `native_decide`) on the set of
 cyclotomic preimages of the Euler prime
 `eulerPreimages P := {q ∈ P.m.primeFactors | P.p ∣ σ 1 (q ^ (2 * P.m.factorization q))}`:
 
@@ -28,20 +28,17 @@ cyclotomic preimages of the Euler prime
   `eulerPreimages_joint_radical_dvd_and_bound`)**:
   exact structure `∑ q ∈ S_p, v_p(σ(q^(2e_q))) = P.α`, `1 ≤ |S_p| ≤ P.α`, joint radical
   divisibility on the primitive `(r + 1)`-tuple `{P.p} ∪ S_p`, and upper bound `15 * 2 ^ (r + 1) * R_joint < P.p ^ 2 * q_prod * P.m`.
-- **Block 2 — 3D Breakthrough (Part B, `JointRadicalBoundStmt` ALONE at `η = 1 / 24`)**:
+- **Block 2 (`JointRadicalBoundStmt` at `η = 1 / 24`)**:
   - `lock_b_eulerPreimages_joint_radical_master`:
-    `(30 : ℝ) ^ 48 * (P.p : ℝ) ^ (91 * P.α - 50) < C ^ 48 * (P.m : ℝ) ^ 48` (independent of `ω(d)`!);
-  - `lock_b_alpha_five_joint_radical_complete`: closes **100% of `P.α = 5 ∧ P.m < P.p ^ 5`**
-    (completely eliminating `hResB_alpha5_J` in Part B: **6 → 5 residual locks!**) **AND**
-    **100% of `P.α = 5 ∧ P.m < P.p ^ 8`** (Lock C1 at `α = 5`), without `ω(d) ≤ K_d` or `EffectiveABC`;
+    `(30 : ℝ) ^ 48 * (P.p : ℝ) ^ (91 * P.α - 50) < C ^ 48 * (P.m : ℝ) ^ 48` (independent of `ω(d)`);
+  - `lock_b_alpha_five_joint_radical_complete`: closes `P.α = 5 ∧ P.m < P.p ^ 5`
+    and `P.α = 5 ∧ P.m < P.p ^ 8` outside a nonzero polynomial locus, without bounding `ω(d)`;
   - `lock_b_alpha_ge_five_bounded_preimages_joint_radical_bound`: uniform extension to all `5 ≤ P.α`
     and `|S_p| ≤ K_p` for `P.m < P.p ^ P.α` and `P.m ^ 5 < (P.p ^ P.α) ^ 8`.
-- **Block 3 — Complete Candidate A (Part A, `EffectiveABC` alone at `ε = 1 / 24`, no `Poly = 0`)**:
-  closes **100%** of `3 ≤ v_p(σ(q^(2e)))` (all `e ≥ 1`, including `(a ∈ {3, 4}, e = 1)` via
-  pure `ℕ` contradiction for `q ∣ P.s * P.v` and `4 ^ 25 * P.p ^ 13 < K (1 / 24) ^ 48` for
-  `q ∣ P.u`), forcing `∀ q ∈ S_p, v_p ≤ 2`, **`3 ≤ |S_p| ≤ 5`**, `v_p = 2 → e ≤ 3`, and
-  `P.p % 3 = 2 → 2 ≤ e` within the same envelope `hB_S` (without increasing `B`).
-- **Block 4**: anti-spoof filter `descartesSpoof` and exact witnesses (`p = 21, 25, 22021`, Pell `(181, 313)`).
+- **Block 3 (`EffectiveABC` at `ε = 1 / 24`, no `Poly = 0`)**:
+  closes `3 ≤ v_p(σ(q^(2e)))` (all `e ≥ 1`), forcing `∀ q ∈ S_p, v_p ≤ 2`, `3 ≤ |S_p| ≤ 5`,
+  `v_p = 2 → e ≤ 3`, and `P.p % 3 = 2 → 2 ≤ e`.
+- **Block 4**: anti-spoof filter `descartesSpoof` and explicit arithmetic witnesses.
 -/
 
 public section

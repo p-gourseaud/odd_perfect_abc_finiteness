@@ -298,10 +298,10 @@ theorem eulerPreimages_product_miracle_pure_nat
     Finset.prod_pos fun q hq ↦ sigma_pp_pos_pm (Nat.prime_of_mem_primeFactors (hT hq)) _
   exact ⟨hprod_lt, lt_of_le_of_lt (Nat.le_of_dvd hσT_pos hval_dvd) hprod_lt⟩
 
-/-- **Thm 2 (Pure `ℕ` structural bounds in Lock B `P.m < P.p ^ P.α`)**:
+/-- **Thm 2 (Structural bounds in Lock B `P.m < P.p ^ P.α`)**:
 Bundles `P.u < 2 * P.v`, `15 < 2 * P.v ^ 2` (`3 ≤ P.v`), the bounds on `S_u`, `S_{uv}`, `S_{≥E}`
 (`E ≥ 2`), the master weighted inequality `2 ^ 23 * P.p ^ W < (4 * P.v) ^ 24`, the exact
-4-way partition of `eulerPreimages P`, and the pure `ℕ` bounds for `P.p % 3 = 2` (`P.p^P.α < 32 * P.v^8`
+4-way partition of `eulerPreimages P`, and the bounds for `P.p % 3 = 2` (`P.p^P.α < 32 * P.v^8`
 and `P.s^4 < 32 * P.p^(3 * P.α)`). -/
 theorem lock_b_product_miracle_v_bounds_pure_nat
     {n : ℕ} (hodd : Odd n) (hperf : Nat.Perfect n) (P : OddPerfectParams n)
@@ -955,14 +955,14 @@ theorem lock_b_weighted_score_and_subfamilies_abc_param
       _ = ((4 * (P.v : ℝ)) ^ (N + 1)) ^ 24 := by rw [← pow_mul, ← pow_mul, mul_comm 24 (N + 1)]
       _ < K (1 / (N : ℝ)) ^ (24 * N) * (P.p : ℝ) ^ (24 * (P.α + N + 2)) := hr
 
-/-! ### Block 3 — Part A breakthroughs (`EffectiveABC` alone, ZERO `Poly = 0`!) -/
+/-! ### Block 3 — Elimination under `EffectiveABC` alone (zero `Poly = 0`) -/
 
-/-- **Thm 5 (MAJOR BREAKTHROUGH — `100%` elimination of `P.p % 3 = 2` for ALL `9 ≤ P.α` in Lock B)**:
-Under `EffectiveABC` alone (**ZERO `Poly = 0`**, **ZERO `JointRadicalBoundStmt`**, **ZERO bound on
-`|S_p|` or `ω(d)`**), if `P.m < P.p ^ P.α` and `P.p % 3 = 2` (`P.p % 12 = 5`):
-- `17 ≤ P.α → (n : ℝ) < K (1 / 24) ^ 121` (**absorbed into `hB_S` with ZERO increase in `B`!**);
+/-- **Thm 5 (Elimination of `P.p % 3 = 2` for all `9 ≤ P.α` in Lock B `P.m < P.p ^ P.α`)**:
+Under `EffectiveABC` alone (zero `Poly = 0`, zero `JointRadicalBoundStmt`, no bound on
+`|S_p|` or `ω(d)`), if `P.m < P.p ^ P.α` and `P.p % 3 = 2` (`P.p % 12 = 5`):
+- `17 ≤ P.α → (n : ℝ) < K (1 / 24) ^ 121`;
 - `13 ≤ P.α → (n : ℝ) < K (1 / 48) ^ 113 ∧ (n : ℝ) < K (1 / 24) ^ 576`;
-- **`9 ≤ P.α → (n : ℝ) < K (1 / 96) ^ 1220`** (uniform across all `9 ≤ P.α`!). -/
+- `9 ≤ P.α → (n : ℝ) < K (1 / 96) ^ 1220`. -/
 theorem lock_b_p_mod_three_eq_two_complete_elimination_abc
     (K : ℝ → ℝ) (hABC : EffectiveABCConjectureStmt K)
     {n : ℕ} (hodd : Odd n) (hperf : Nat.Perfect n) (P : OddPerfectParams n)

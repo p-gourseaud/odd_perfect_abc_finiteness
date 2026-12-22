@@ -1767,10 +1767,9 @@ theorem effective_abc_of_nterm_abc (K : ℕ → ℝ → ℝ)
 
 /-- **[Block 2 — T3a (`EffectiveABC` + `FourTermABC` bounds at `k = 3` and `k = 4` in the Dris
 narrow band)]**:
-Under `EffectiveABCConjectureStmt K3` and `FourTermABCConjectureStmt K4` (both completely
-bridged from `openai/math` in `external/bridges/CheckABC.lean` and
-`external/bridges/CheckHigherABC.lean`), every odd perfect number in the narrow band satisfies
-the `k = 3` bounds (`K3 (2 / 11)`) and the `4`-term quadratic identity (`K4 (1 / 22)`). -/
+Under `EffectiveABCConjectureStmt K3` and `FourTermABCConjectureStmt K4`, every odd perfect
+number in the narrow band satisfies the `k = 3` bounds (`K3 (2 / 11)`) and the `4`-term
+quadratic identity (`K4 (1 / 22)`). -/
 theorem dris_narrow_band_four_term_abc_bounds (K3 K4 : ℝ → ℝ)
     (hABC3 : EffectiveABCConjectureStmt K3)
     (hABC4 : FourTermABCConjectureStmt K4)
@@ -2567,8 +2566,7 @@ theorem no_odd_perfect_alpha_one_of_effective_abc_and_below
 /-- **[Block 3 — T2a (Closing `α = 1` via `EffectiveABC` + `FourTermABC` and bound `B`)]**:
 Whenever `K3 (2 / 11) ^ 12 ≤ B` or `K4 (1 / 22) ^ 96 ≤ B`, the combination of
 `EffectiveABCConjectureStmt K3`, `FourTermABCConjectureStmt K4`, `GoalNoOddPerfectBelowStmt B`, and
-`GoalNoOddPerfectSmallEulerPowerStmt` closes `GoalNoOddPerfectAlphaOneStmt` (uses only the cases
-`k ∈ {3, 4}` completely bridged in `external/bridges/{CheckABC,CheckHigherABC}.lean`). -/
+`GoalNoOddPerfectSmallEulerPowerStmt` closes `GoalNoOddPerfectAlphaOneStmt`. -/
 theorem no_odd_perfect_alpha_one_of_four_term_abc_and_below
     (K3 K4 : ℝ → ℝ)
     (hABC3 : EffectiveABCConjectureStmt K3)

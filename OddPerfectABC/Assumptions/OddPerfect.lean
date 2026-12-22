@@ -7,7 +7,7 @@ public import OddPerfectABC.Assumptions.Helpers
 /-!
 # Literature Assumptions — Odd Perfect Numbers Part
 
-Lean 4 formalization of the major theorems from `./literature/` concerning odd perfect
+Lean 4 formalization of the major theorems from the literature concerning odd perfect
 numbers, stated as propositions (`...Stmt`) and typeclasses (`class Assume... : Prop`).
 No global `axiom` or `sorry` is introduced: each proof consuming an assumption
 declares it explicitly and can discharge it via an `instance` as soon as it is proved.
@@ -18,8 +18,7 @@ public section
 namespace Assumptions
 
 /-- **Euler's theorem (1747 / pub. 1849)** — Form of odd perfect numbers:
-`N = p ^ α * m ^ 2` with `p` prime, `gcd(p, m) = 1`, `p ≡ 1 [MOD 4]`, and `α ≡ 1 [MOD 4]`.
-Cf. `literature/1849_Euler_Odd-Perfect-Form.md`. -/
+`N = p ^ α * m ^ 2` with `p` prime, `gcd(p, m) = 1`, `p ≡ 1 [MOD 4]`, and `α ≡ 1 [MOD 4]`. -/
 abbrev EulerOddPerfectStmt : Prop :=
   ∀ n : ℕ, Odd n → Nat.Perfect n →
     ∃ p α m : ℕ, Nat.Prime p ∧ Nat.Coprime p m ∧ p % 4 = 1 ∧ α % 4 = 1 ∧ n = p ^ α * m ^ 2
@@ -27,8 +26,7 @@ abbrev EulerOddPerfectStmt : Prop :=
 class AssumeEulerOddPerfect : Prop where
   out : EulerOddPerfectStmt
 
-/-- **Sylvester's theorem (1888)** — No odd perfect number is divisible by `105`.
-Cf. `literature/1888_Sylvester_Odd-Perfect-Prime-Factors.md`. -/
+/-- **Sylvester's theorem (1888)** — No odd perfect number is divisible by `105`. -/
 abbrev SylvesterNotDvd105Stmt : Prop :=
   ∀ n : ℕ, Odd n → Nat.Perfect n → ¬ (105 ∣ n)
 
@@ -36,8 +34,7 @@ class AssumeSylvesterNotDvd105 : Prop where
   out : SylvesterNotDvd105Stmt
 
 /-- **Sylvester's theorem (1888)** — Every odd perfect number has at least `5` distinct
-prime factors (`ω(n) ≥ 5`).
-Cf. `literature/1888_Sylvester_Odd-Perfect-Prime-Factors.md`. -/
+prime factors (`ω(n) ≥ 5`). -/
 abbrev SylvesterOmegaGeFiveStmt : Prop :=
   ∀ n : ℕ, Odd n → Nat.Perfect n → 5 ≤ omega n
 
@@ -45,8 +42,7 @@ class AssumeSylvesterOmegaGeFive : Prop where
   out : SylvesterOmegaGeFiveStmt
 
 /-- **Dickson's finiteness theorem (1913)** — For every `k ≥ 1`, the set of odd
-perfect numbers with exactly `k` distinct prime factors is finite.
-Cf. `literature/1913_Dickson_Odd-Perfect-Finiteness.md`. -/
+perfect numbers with exactly `k` distinct prime factors is finite. -/
 abbrev DicksonFiniteStmt : Prop :=
   ∀ k : ℕ, {n : ℕ | Odd n ∧ Nat.Perfect n ∧ omega n = k}.Finite
 
@@ -54,8 +50,7 @@ class AssumeDicksonFinite : Prop where
   out : DicksonFiniteStmt
 
 /-- **Touchard's (1953) / Holdener's (2002) theorem** — Every odd perfect number satisfies
-`n ≡ 1 [MOD 12]` or `n ≡ 9 [MOD 36]`.
-Cf. `literature/1953_Touchard-Holdener_Odd-Perfect-Congruences.md`. -/
+`n ≡ 1 [MOD 12]` or `n ≡ 9 [MOD 36]`. -/
 abbrev TouchardCongruenceStmt : Prop :=
   ∀ n : ℕ, Odd n → Nat.Perfect n → n % 12 = 1 ∨ n % 36 = 9
 
@@ -63,8 +58,7 @@ class AssumeTouchardCongruence : Prop where
   out : TouchardCongruenceStmt
 
 /-- **Iannucci's theorem (1999)** — The second largest prime factor of an odd perfect
-number exceeds `10 ^ 4`.
-Cf. `literature/1999_Iannucci_Prime-Factor-Bounds-P2-P3.md`. -/
+number exceeds `10 ^ 4`. -/
 abbrev IannucciSecondPrimeStmt : Prop :=
   ∀ n : ℕ, Odd n → Nat.Perfect n → 10 ^ 4 < nthLargestPrimeFactor n 2
 
@@ -72,16 +66,14 @@ class AssumeIannucciSecondPrime : Prop where
   out : IannucciSecondPrimeStmt
 
 /-- **Iannucci's theorem (2000)** — The third largest prime factor of an odd perfect
-number exceeds `100`.
-Cf. `literature/1999_Iannucci_Prime-Factor-Bounds-P2-P3.md`. -/
+number exceeds `100`. -/
 abbrev IannucciThirdPrimeStmt : Prop :=
   ∀ n : ℕ, Odd n → Nat.Perfect n → 100 < nthLargestPrimeFactor n 3
 
 class AssumeIannucciThirdPrime : Prop where
   out : IannucciThirdPrimeStmt
 
-/-- **Nielsen's theorem (2003)** — Explicit upper bound `n < 2 ^ (4 ^ ω(n))`.
-Cf. `literature/2003_Nielsen_Upper-Bound-omega.md`. -/
+/-- **Nielsen's theorem (2003)** — Explicit upper bound `n < 2 ^ (4 ^ ω(n))`. -/
 abbrev NielsenUpperBoundStmt : Prop :=
   ∀ n : ℕ, Odd n → Nat.Perfect n → n < 2 ^ (4 ^ omega n)
 
@@ -89,8 +81,7 @@ class AssumeNielsenUpperBound : Prop where
   out : NielsenUpperBoundStmt
 
 /-- **Goto–Ohno theorem (2008)** — The largest prime factor of an odd perfect number
-exceeds `10 ^ 8`.
-Cf. `literature/2008_Goto-Ohno_Largest-Prime-Factor-Bound.md`. -/
+exceeds `10 ^ 8`. -/
 abbrev GotoOhnoLargestPrimeStmt : Prop :=
   ∀ n : ℕ, Odd n → Nat.Perfect n → 10 ^ 8 < nthLargestPrimeFactor n 1
 
@@ -102,8 +93,7 @@ Luca–Pomerance (2010), whose inequality direction was inadvertently reversed (
 a lower bound that remains open). Retained unchanged per protected-signature discipline (`AGENTS.md`);
 the **true** unconditional Luca–Pomerance (2010) and Klurman (2016) upper bounds are proved in
 `Strategy.Proofs.RadicalRegimeTight` (`luca_pomerance_perfect_radical_bound`,
-`klurman_perfect_radical_bound`).
-Cf. `literature/2010_Luca-Pomerance_Perfect-Number-Radical.md`. -/
+`klurman_perfect_radical_bound`). -/
 abbrev LucaPomeranceRadicalStmt : Prop :=
   ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → Odd n → Nat.Perfect n → 8 * n < (radical n) ^ 3
 
@@ -111,8 +101,7 @@ class AssumeLucaPomeranceRadical : Prop where
   out : LucaPomeranceRadicalStmt
 
 /-- **Ochem–Rao theorem (2012)** — Every odd perfect number satisfies `n > 10 ^ 1500`,
-`Ω(n) ≥ 101`, and has a prime-power component `p ^ a ‖ n` exceeding `10 ^ 62`.
-Cf. `literature/2012_Ochem-Rao_Lower-Bound-Size-and-Omega.md`. -/
+`Ω(n) ≥ 101`, and has a prime-power component `p ^ a ‖ n` exceeding `10 ^ 62`. -/
 abbrev OchemRaoLowerBoundStmt : Prop :=
   ∀ n : ℕ, Odd n → Nat.Perfect n →
     10 ^ 1500 < n ∧
@@ -123,8 +112,7 @@ class AssumeOchemRaoLowerBound : Prop where
   out : OchemRaoLowerBoundStmt
 
 /-- **Acquaah–Konyagin theorem (2012)** — The largest prime factor of an odd perfect
-number satisfies `P₁(n) < (3 * n) ^ (1 / 3)`, written without real roots as `P₁(n) ^ 3 < 3 * n`.
-Cf. `literature/2012_Acquaah-Konyagin_Largest-Prime-Factor-Upper-Bound.md`. -/
+number satisfies `P₁(n) < (3 * n) ^ (1 / 3)`, written without real roots as `P₁(n) ^ 3 < 3 * n`. -/
 abbrev AcquaahKonyaginUpperBoundStmt : Prop :=
   ∀ n : ℕ, Odd n → Nat.Perfect n → (nthLargestPrimeFactor n 1) ^ 3 < 3 * n
 
@@ -132,8 +120,7 @@ class AssumeAcquaahKonyaginUpperBound : Prop where
   out : AcquaahKonyaginUpperBoundStmt
 
 /-- **Nielsen's theorem (2015)** — Every odd perfect number has at least `10` distinct
-prime factors (`ω(n) ≥ 10`).
-Cf. `literature/2015_Nielsen_Lower-Bound-omega-10.md`. -/
+prime factors (`ω(n) ≥ 10`). -/
 abbrev NielsenOmegaGeTenStmt : Prop :=
   ∀ n : ℕ, Odd n → Nat.Perfect n → 10 ≤ omega n
 

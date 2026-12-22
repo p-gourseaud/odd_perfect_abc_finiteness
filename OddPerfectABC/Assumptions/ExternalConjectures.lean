@@ -8,14 +8,11 @@ public import Mathlib.NumberTheory.LSeries.RiemannZeta
 public import OddPerfectABC.Assumptions.Helpers
 
 /-!
-# Major External Assumptions (the *abc* Conjecture, RH, and GRH)
+# Conditional External Hypotheses (the *abc* Conjecture, Joint Radical Bound, and Auxiliary Statements)
 
-Lean 4 formalization of the major conjectures that were the subject of AI + Lean 4 formalizations
-in November–December 2026 (`literature/2026_Alpoge-Anthropic_Riemann-Hypothesis-GRH-Lean4.md`
-and `literature/2026_OpenAI_abc-Conjecture-ERH-Lean4.md`).
-
-> **Warning:** These statements are exposed as propositions/typeclasses (`Assume...`) so as
-> to avoid any global `axiom` until full human review is complete.
+Conjectural hypotheses stated explicitly as propositions (`...Stmt`) and typeclasses
+(`Assume...`) so that every conditional theorem takes them as parameters with zero
+global axioms.
 -/
 
 public section
@@ -24,8 +21,7 @@ namespace Assumptions
 
 /-- **The *abc* conjecture (standard form over `ℕ`)**:
 for every `ε > 0`, there exists `K > 0` such that for all `a, b, c > 0` with `a + b = c` and
-`gcd(a, b) = 1`, we have `c < K * rad(a * b * c) ^ (1 + ε)`.
-Cf. `literature/2026_OpenAI_abc-Conjecture-ERH-Lean4.md`. -/
+`gcd(a, b) = 1`, we have `c < K * rad(a * b * c) ^ (1 + ε)`. -/
 abbrev ABCConjectureStmt : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, 0 < K ∧
     ∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
@@ -34,8 +30,7 @@ abbrev ABCConjectureStmt : Prop :=
 class AssumeABCConjecture : Prop where
   out : ABCConjectureStmt
 
-/-- **Effective *abc* conjecture**: version equipped with an explicit constant function `K(ε)`.
-Cf. `literature/2026_OpenAI_abc-Conjecture-ERH-Lean4.md`. -/
+/-- **Effective *abc* conjecture**: version equipped with an explicit constant function `K(ε)`. -/
 abbrev EffectiveABCConjectureStmt (K : ℝ → ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → 0 < K ε ∧
     ∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
@@ -45,8 +40,7 @@ class AssumeEffectiveABC (K : ℝ → ℝ) : Prop where
   out : EffectiveABCConjectureStmt K
 
 /-- **Riemann Hypothesis (RH)** — Directly reuses the official Mathlib definition
-(`RiemannHypothesis` in `Mathlib.NumberTheory.LSeries.RiemannZeta`).
-Cf. `literature/2026_Alpoge-Anthropic_Riemann-Hypothesis-GRH-Lean4.md`. -/
+(`RiemannHypothesis` in `Mathlib.NumberTheory.LSeries.RiemannZeta`). -/
 abbrev RiemannHypothesisStmt : Prop :=
   RiemannHypothesis
 
@@ -54,8 +48,7 @@ class AssumeRiemannHypothesis : Prop where
   out : RiemannHypothesisStmt
 
 /-- **Generalized Riemann Hypothesis (GRH)** for Dirichlet `L`-functions:
-every nontrivial zero `s` in the critical strip `0 < Re(s) < 1` satisfies `Re(s) = 1 / 2`.
-Cf. `literature/2026_Alpoge-Anthropic_Riemann-Hypothesis-GRH-Lean4.md`. -/
+every nontrivial zero `s` in the critical strip `0 < Re(s) < 1` satisfies `Re(s) = 1 / 2`. -/
 abbrev GeneralizedRiemannHypothesisStmt : Prop :=
   ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (s : ℂ),
     0 < s.re → s.re < 1 → χ.LFunction s = 0 → s.re = 1 / 2
@@ -66,9 +59,7 @@ class AssumeGeneralizedRiemannHypothesis : Prop where
 /-- **Baker's explicit *abc* conjecture (1998 / 2004)**:
 there exists an absolute constant `C > 0` such that for every `ε > 0` and every coprime triple
 `a + b = c` (`a, b > 0`),
-`c < C * ε ^ (-(ω(a * b * c) : ℤ)) * rad(a * b * c) ^ (1 + ε)`.
-Useful for exploiting the explicit dependence on `ε` and `ω` in multi-component coupling
-(cf. `literature/2026_OpenAI_abc-Conjecture-ERH-Lean4.md`, human semantic audit in progress). -/
+`c < C * ε ^ (-(ω(a * b * c) : ℤ)) * rad(a * b * c) ^ (1 + ε)`. -/
 abbrev BakerExplicitABCStmt : Prop :=
   ∃ C : ℝ, 0 < C ∧
     ∀ ε : ℝ, 0 < ε →
@@ -78,12 +69,11 @@ abbrev BakerExplicitABCStmt : Prop :=
 class AssumeBakerExplicitABC : Prop where
   out : BakerExplicitABCStmt
 
-/-- **Multi-term *abc* conjecture (`NTermABC` / Browkin–Brzeziński / `SharpHigherABC`)**:
+/-- **Multi-term *abc* conjecture (`NTermABC` / Browkin–Brzeziński)**:
 for every `k ≥ 3` and every `ε > 0`, there exists `K k ε > 0` such that for every list `L : List ℤ`
 of length `k` with no zero entries, globally coprime, summing to zero, and with no
 nonempty proper sublist summing to zero, every term satisfies
-`|x| < K k ε * rad(∏ |y|) ^ (2 * k - 5 + ε)` (recovers standard *abc* for `k = 3`).
-Cf. `literature/2026_OpenAI_abc-Conjecture-ERH-Lean4.md` (Family 383, human semantic audit in progress). -/
+`|x| < K k ε * rad(∏ |y|) ^ (2 * k - 5 + ε)` (recovers standard *abc* for `k = 3`). -/
 abbrev NTermABCConjectureStmt (K : ℕ → ℝ → ℝ) : Prop :=
   ∀ (k : ℕ), 3 ≤ k → ∀ ε : ℝ, 0 < ε → 0 < K k ε ∧
     ∀ L : List ℤ, L.length = k → (∀ x ∈ L, x ≠ 0) →
@@ -99,10 +89,7 @@ class AssumeNTermABC (K : ℕ → ℝ → ℝ) : Prop where
 /-- **`4`-term *abc* conjecture (`FourTermABC`, exact specialization `k = 4`, exponent `3 + ε`)**:
 for every `ε > 0`, there exists `K4 ε > 0` such that for every list `L : List ℤ` of length `4`
 with no zero entries, globally coprime, summing to zero, and with no nonempty proper sublist
-summing to zero, every term satisfies `|x| < K4 ε * rad(∏ |y|) ^ (3 + ε)`.
-Matches **definitionally** `ExternalBridge.HigherABC.PerfectNumber_FourTermABCStmt`,
-proved from `openai/math` (`MinimalFourTermException` + Brownawell–Masser theorem) in
-`external/bridges/CheckHigherABC.lean`. -/
+summing to zero, every term satisfies `|x| < K4 ε * rad(∏ |y|) ^ (3 + ε)`. -/
 abbrev FourTermABCConjectureStmt (K4 : ℝ → ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → 0 < K4 ε ∧
     ∀ L : List ℤ, L.length = 4 → (∀ x ∈ L, x ≠ 0) →
@@ -115,14 +102,12 @@ abbrev FourTermABCConjectureStmt (K4 : ℝ → ℝ) : Prop :=
 class AssumeFourTermABC (K4 : ℝ → ℝ) : Prop where
   out : FourTermABCConjectureStmt K4
 
-/-- **Joint radical bound (`JointRadicalBound` over `ℚ`, `openai/math` Family 383)**:
+/-- **Rational joint radical bound (`JointRadicalBoundStmt` over `ℚ`)**:
 for every `k : ℕ` and every `η > 0`, there exist a nonzero polynomial `P ∈ ℚ[X₀,…,X_{k-1}]` and a
 constant `C > 0` such that for every `k`-tuple of positive primitive triples `a i + b i = c i`
 (`Nat.Coprime (a i) (b i)`) off the hypersurface `P(a₀/c₀,…,a_{k-1}/c_{k-1}) = 0`, we have
 `(∏ i, (c i : ℝ)) ^ (1 - η) ≤ C * rad(∏ i, a i * b i * c i)` (each prime factor shared
-among the `k` equations is counted only once).
-Exact rational specialization of `OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound`
-(verified in `external/bridges/CheckHigherABC.lean`). -/
+among the `k` equations is counted only once). -/
 abbrev JointRadicalBoundStmt : Prop :=
   ∀ (k : ℕ) (η : ℝ), 0 < η →
     ∃ (P : MvPolynomial (Fin k) ℚ) (C : ℝ), P ≠ 0 ∧ 0 < C ∧
@@ -148,10 +133,7 @@ theorem fourTermABC_of_nTermABC (K : ℕ → ℝ → ℝ) (hNT : NTermABCConject
 
 /-- **Effective Linnik–Bach–Lagarias–Odlyzko bound under ERH / GRH**:
 there exists `C > 0` such that for every modulus `q ≥ 2` and every `a` coprime to `q`, the least
-prime `p ≡ a [MOD q]` satisfies `p ≤ C * (φ(q) * log q) ^ 2`.
-Operational formulation in `ℕ` / `ℝ` avoiding the analytic continuation gap of
-`NumberField.dedekindZeta` in Mathlib `v4.37.0` (`dedekindZeta K s = 0` for `Re(s) ≤ 1`).
-Cf. `literature/2026_OpenAI_abc-Conjecture-ERH-Lean4.md` (Family 384, human semantic audit in progress). -/
+prime `p ≡ a [MOD q]` satisfies `p ≤ C * (φ(q) * log q) ^ 2`. -/
 abbrev EffectiveLinnikERHStmt : Prop :=
   ∃ C : ℝ, 0 < C ∧
     ∀ q a : ℕ, 2 ≤ q → Nat.Coprime a q →

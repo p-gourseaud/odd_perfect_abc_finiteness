@@ -14,13 +14,12 @@ import Mathlib.Data.Nat.Log
 import Mathlib.Data.Rat.Lemmas
 
 /-!
-# Lock C Breakthrough via the Joint Radical Bound (`JointRadicalBoundStmt`)
+# Lock C Closure via the Rational Joint Radical Bound (`JointRadicalBoundStmt`)
 
-Exploits the rational specialization `Assumptions.JointRadicalBoundStmt` of the theorem
-`OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound` (`openai/math`, Family 383,
-proved without `sorry` and verified in `external/bridges/CheckHigherABC.lean`) to resolve the
-double-counting of `rad(d)` that blocked single-equation *abc* on Lock C (`k = ω(d) ≥ 3`,
-`T12` / `e_max = 1` wall, Pell witnesses `(3, 181, 313)`).
+Applies the conjectural multi-equation hypothesis `Assumptions.JointRadicalBoundStmt`
+(passed explicitly as a parameter) to avoid double-counting `rad(d)` across `k = ω(d)`
+simultaneous cyclotomic equations, and proves the unconditional strict necessity and
+black-box adversarial vanishing obstructions for the exceptional locus `P = 0` at `k ≥ 2`.
 
 ## Main Results (zero `sorry`, zero `axiom`, zero `native_decide`, zero `instance`)
 
