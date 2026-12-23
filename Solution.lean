@@ -6,9 +6,9 @@ public section
 
 /-!
 # Proved Solution — Effective Finiteness of Restricted Odd Perfect Numbers
-# Under the `abc` Conjecture and an Obstruction to Joint Radical Bounds
+# Under the `abc` Conjecture and Joint Radical Bounds
 
-Connects the eight pure-Mathlib statements in `Challenge.lean` to their
+Connects the six pure-Mathlib statements in `Challenge.lean` to their
 completed proofs in `OddPerfectABC`. `lake comparator` checks that each
 declaration below matches `Challenge.lean` identically and uses only the
 permitted standard axioms `[propext, Quot.sound, Classical.choice]`.
@@ -110,29 +110,6 @@ theorem OddPerfectABC.alpha_one_omega_three_e0_one_four_finite :
       S₁.Finite ∧ S₄.Finite) :=
   OddPerfectABC.Internal.alpha_one_omega_three_e0_one_four_finite_proof
 
-theorem OddPerfectABC.dris_narrow_band_abc
-    (K : ℝ → ℝ)
-    (hABC : ∀ ε : ℝ, 0 < ε → 0 < K ε ∧
-      ∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
-        (c : ℝ) < K ε * ((∏ r ∈ (a * b * c).primeFactors, r : ℕ) : ℝ) ^ (1 + ε))
-    (n p m : ℕ) (hodd : Odd n) (hperf : Nat.Perfect n)
-    (hp : Nat.Prime p) (hcop : Nat.Coprime p m) (hp4 : p % 4 = 1)
-    (hn : n = p * m ^ 2) (hm_lt : m < p) :
-    ∃ q ∈ m.primeFactors,
-      8 ≤ m.factorization q ∧
-      (∀ ε : ℝ, 0 < ε → ε < 6 / 11 →
-        (q : ℝ) ^ (2 * m.factorization q) < K ε ^ (16 / (6 - 11 * ε)) ∧
-        (n : ℝ) < K ε ^ (48 / (6 - 11 * ε))) ∧
-      (q : ℝ) ^ (2 * m.factorization q) < K (2 / 11) ^ 4 ∧
-      (n : ℝ) < K (2 / 11) ^ 12 ∧
-      (28561 : ℝ) < K (2 / 11) ∧
-      (q : ℝ) ^ (2 * m.factorization q) < K (4 / 11) ^ 8 ∧
-      (n : ℝ) < K (4 / 11) ^ 24 ∧
-      (q : ℝ) ^ (2 * m.factorization q) < K (1 / 2) ^ 32 ∧
-      (n : ℝ) < K (1 / 2) ^ 96 :=
-  OddPerfectABC.Internal.dris_narrow_band_abc_proof
-    K hABC n p m hodd hperf hp hcop hp4 hn hm_lt
-
 theorem OddPerfectABC.bounded_omega_d_of_joint_radical
     (hJ : ∀ (k : ℕ) (η : ℝ), 0 < η →
       ∃ (P : MvPolynomial (Fin k) ℚ) (C : ℝ), P ≠ 0 ∧ 0 < C ∧
@@ -220,31 +197,3 @@ theorem OddPerfectABC.lock_b_alpha_five_of_joint_radical
         MvPolynomial.aeval pt (Poly S_p.card) ≠ 0 →
         (m < p ^ 5 → n < B₅) ∧ (m < p ^ 8 → n < B₈) :=
   OddPerfectABC.Internal.lock_b_alpha_five_of_joint_radical_proof hJ
-
-theorem OddPerfectABC.joint_radical_bound_poly_obstruction :
-    (∀ k : ℕ, 2 ≤ k →
-      ¬ ∃ C : ℝ, 0 < C ∧
-        ∀ (a b c : Fin k → ℕ),
-          (∀ i, 0 < a i) → (∀ i, 0 < b i) → (∀ i, a i + b i = c i) →
-          (∀ i, Nat.Coprime (a i) (b i)) →
-          (∏ i : Fin k, (c i : ℝ)) ^ (1 - (1 : ℝ) / 4) ≤
-            C * ((∏ r ∈ (∏ i : Fin k, a i * b i * c i).primeFactors, r : ℕ) : ℝ)) ∧
-    ((∀ (k : ℕ) (η : ℝ), 0 < η →
-        ∃ (P : MvPolynomial (Fin k) ℚ) (C : ℝ), P ≠ 0 ∧ 0 < C ∧
-          ∀ (a b c : Fin k → ℕ),
-            (∀ i, 0 < a i) → (∀ i, 0 < b i) → (∀ i, a i + b i = c i) →
-            (∀ i, Nat.Coprime (a i) (b i)) →
-            MvPolynomial.aeval (fun i ↦ (a i : ℚ) / (c i : ℚ)) P ≠ 0 →
-            (∏ i : Fin k, (c i : ℝ)) ^ (1 - η) ≤
-              C * ((∏ r ∈ (∏ i : Fin k, a i * b i * c i).primeFactors, r : ℕ) : ℝ)) →
-      ∀ (k : ℕ) (η : ℝ), 0 < η →
-        ∃ (P_adv : MvPolynomial (Fin k) ℚ) (C : ℝ), P_adv ≠ 0 ∧ 0 < C ∧
-          (∀ (a b c : Fin k → ℕ),
-            (∀ i, 0 < a i) → (∀ i, 0 < b i) → (∀ i, a i + b i = c i) →
-            (∀ i, Nat.Coprime (a i) (b i)) →
-            MvPolynomial.aeval (fun i ↦ (a i : ℚ) / (c i : ℚ)) P_adv ≠ 0 →
-            (∏ i : Fin k, (c i : ℝ)) ^ (1 - η) ≤
-              C * ((∏ r ∈ (∏ i : Fin k, a i * b i * c i).primeFactors, r : ℕ) : ℝ)) ∧
-          (∀ x : Fin k → ℚ, (∃ i : Fin k, x i = 1 / 27) →
-            MvPolynomial.aeval x P_adv = 0)) :=
-  OddPerfectABC.Internal.joint_radical_bound_poly_obstruction_proof

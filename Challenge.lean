@@ -14,22 +14,23 @@ public section
 
 /-!
 # Advertised Statements — Effective Finiteness of Restricted Odd Perfect Numbers
-# Under the `abc` Conjecture and an Obstruction to Joint Radical Bounds
+# Under the `abc` Conjecture and Joint Radical Bounds
 
 Small, trusted statement surface using exclusively standard Mathlib definitions,
 zero custom definitions, and zero global axioms: every conditional hypothesis
 (effective `abc`, standard `abc`, or rational `JointRadicalBound`) is passed
 explicitly as a theorem parameter. By Euler's theorem, every odd perfect number
 admits a unique decomposition `n = p ^ α * m ^ 2` with `Nat.Prime p`,
-`Nat.Coprime p m`, `p % 4 = 1`, and `α % 4 = 1`; its index is
-`d = ArithmeticFunction.sigma 1 (m ^ 2) / p ^ α`, with radical
-`∏ r ∈ d.primeFactors, r` and prime-factor count `d.primeFactors.card`.
+`Nat.Coprime p m`, `p % 4 = 1`, and `α % 4 = 1`; moreover `p ^ α ∣ σ₁(m ^ 2)`
+automatically, so the natural-number quotient
+`d = ArithmeticFunction.sigma 1 (m ^ 2) / p ^ α` is exact, with radical
+`∏ r ∈ d.primeFactors, r` and distinct prime-factor count `d.primeFactors.card`.
 -/
 
 /-- **Theorem 1:** Under effective `abc` with `K : ℝ → ℝ`, any odd perfect number
 `n = p ^ α * m ^ 2` with `m < p ^ α` and `p % 3 = 2` (`p % 12 = 5`) obeys the
-explicit bounds `n < K (1 / 24) ^ 121` (`α ≥ 17`), `n < K (1 / 48) ^ 113` and
-`n < K (1 / 24) ^ 576` (`α ≥ 13`), and `n < K (1 / 96) ^ 1220` (`α ≥ 9`). -/
+explicit upper bounds `n < K (1 / 24) ^ 121` (`α ≥ 17`), `n < K (1 / 48) ^ 113`
+and `n < K (1 / 24) ^ 576` (`α ≥ 13`), and `n < K (1 / 96) ^ 1220` (`α ≥ 9`). -/
 theorem OddPerfectABC.lock_b_p_mod_three_eq_two
     (K : ℝ → ℝ)
     (hABC : ∀ ε : ℝ, 0 < ε → 0 < K ε ∧
@@ -86,10 +87,11 @@ theorem OddPerfectABC.alpha_one_omega_two_finite :
       S₂.Finite) := by
   sorry
 
-/-- **Theorem 4:** For `n = p * m ^ 2` with `ω(d) = 3` and Euler-generator
-exponent `v_{q₀}(m) = e₀ ∈ {1, 4}` (all `q₀`, cofactors `g ≥ 1`, and `ω(n)`):
-under effective `abc` with `K`, explicit radical bounds hold directly in the
-statement (`K (1 / 480) ^ 317` for `e₀ = 1`, and `max (9 ^ 21 * (max (K (1/24)) 1) ^ 33)
+/-- **Theorem 4:** For `n = p * m ^ 2` with `ω(d) = 3` and a prime factor `q₀ ∣ m`
+(necessarily unique when `α = 1`) satisfying `p ∣ σ₁(q₀ ^ (2 * v_{q₀}(m)))` and
+`v_{q₀}(m) = e₀ ∈ {1, 4}` (all `q₀`, cofactors `g ≥ 1`, and `ω(n)`): under
+effective `abc` with `K`, explicit radical bounds hold directly in the statement
+(`K (1 / 480) ^ 317` for `e₀ = 1`, and `max (9 ^ 21 * (max (K (1/24)) 1) ^ 33)
 ((max (K (1/96)) 1) ^ 169)` for `e₀ = 4`), together with existential uniform
 bounds `B₁, B₄ : ℕ` (constructed explicitly in `Solution`) and finiteness; under
 standard `abc`, both `S₁` and `S₄` are finite. -/
@@ -130,38 +132,13 @@ theorem OddPerfectABC.alpha_one_omega_three_e0_one_four_finite :
       S₁.Finite ∧ S₄.Finite) := by
   sorry
 
-/-- **Theorem 5:** Under effective `abc` with `K`, any odd perfect number
-`n = p * m ^ 2` with `m < p` satisfies explicit bounds for all `0 < ε < 6 / 11`
-and at `ε ∈ {2/11, 4/11, 1/2}`. Patrick Brown's unformalized 2016 preprint
-(`arXiv:1602.01591`) proves `p < m` unconditionally (which would make `m < p`
-empty); this Lean theorem gives a self-contained conditional bound without
-invoking Brown's preprint. -/
-theorem OddPerfectABC.dris_narrow_band_abc
-    (K : ℝ → ℝ)
-    (hABC : ∀ ε : ℝ, 0 < ε → 0 < K ε ∧
-      ∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
-        (c : ℝ) < K ε * ((∏ r ∈ (a * b * c).primeFactors, r : ℕ) : ℝ) ^ (1 + ε))
-    (n p m : ℕ) (hodd : Odd n) (hperf : Nat.Perfect n)
-    (hp : Nat.Prime p) (hcop : Nat.Coprime p m) (hp4 : p % 4 = 1)
-    (hn : n = p * m ^ 2) (hm_lt : m < p) :
-    ∃ q ∈ m.primeFactors,
-      8 ≤ m.factorization q ∧
-      (∀ ε : ℝ, 0 < ε → ε < 6 / 11 →
-        (q : ℝ) ^ (2 * m.factorization q) < K ε ^ (16 / (6 - 11 * ε)) ∧
-        (n : ℝ) < K ε ^ (48 / (6 - 11 * ε))) ∧
-      (q : ℝ) ^ (2 * m.factorization q) < K (2 / 11) ^ 4 ∧
-      (n : ℝ) < K (2 / 11) ^ 12 ∧ (28561 : ℝ) < K (2 / 11) ∧
-      (q : ℝ) ^ (2 * m.factorization q) < K (4 / 11) ^ 8 ∧ (n : ℝ) < K (4 / 11) ^ 24 ∧
-      (q : ℝ) ^ (2 * m.factorization q) < K (1 / 2) ^ 32 ∧ (n : ℝ) < K (1 / 2) ^ 96 := by
-  sorry
-
-/-- **Theorem 6:** Under the conjectural rational multi-equation joint radical
+/-- **Theorem 5:** Under the conjectural rational multi-equation joint radical
 bound (`hJ`, stronger than classical `abc`), for every `K_d : ℕ` there exist
 five nonzero rational polynomial families and a uniform bound `B : ℕ` bounding
 every odd perfect number `n = p ^ α * m ^ 2` with `ω(d) = k ≤ K_d` whose
 canonical rational evaluation points avoid those five zero loci (in `mixPt`,
-`q₀ ≥ 3` and `g ≥ 1` ensure `g * (q₀ - 1) - 1` never truncates in `ℕ`; Theorem 8
-shows that nonzero polynomial exclusions cannot be removed in black-box use). -/
+`q₀ ≥ 3` and `g ≥ 1` ensure `g * (q₀ - 1) - 1` never truncates in `ℕ`, and
+`p ∣ σ₁(q₀ ^ (2 * v_{q₀}(m)))` makes the division defining `g` exact). -/
 theorem OddPerfectABC.bounded_omega_d_of_joint_radical
     (hJ : ∀ (k : ℕ) (η : ℝ), 0 < η →
       ∃ (P : MvPolynomial (Fin k) ℚ) (C : ℝ), P ≠ 0 ∧ 0 < C ∧
@@ -211,7 +188,7 @@ theorem OddPerfectABC.bounded_omega_d_of_joint_radical
           n < B := by
   sorry
 
-/-- **Theorem 7:** Under `hJ` (rational `JointRadicalBound`), there exist nonzero
+/-- **Theorem 6:** Under `hJ` (rational `JointRadicalBound`), there exist nonzero
 polynomials `Poly r ∈ ℚ[X₀, ..., X_r]` and uniform bounds `B₅, B₈ : ℕ` bounding
 every odd perfect number `n = p ^ 5 * m ^ 2` with `m < p ^ 5` (`n < B₅`) and
 `m < p ^ 8` (`n < B₈`) whose Euler-preimage evaluation point avoids
@@ -235,35 +212,4 @@ theorem OddPerfectABC.lock_b_alpha_five_of_joint_radical
           (fun i ↦ (1 : ℚ) / ((emb i : ℚ) ^ (2 * m.factorization (emb i) + 1)))
         MvPolynomial.aeval pt (Poly S_p.card) ≠ 0 →
         (m < p ^ 5 → n < B₅) ∧ (m < p ^ 8 → n < B₈) := by
-  sorry
-
-/-- **Theorem 8:** (1) Unconditionally, for every `k ≥ 2`, no constant `C > 0`
-satisfies the polynomial-free joint radical bound at `η = 1 / 4` over all
-`k`-tuples of coprime positive triples `a i + b i = c i`. (2) Given any witness
-of rational `JointRadicalBound`, for every `k : ℕ` and `η > 0` there exist a
-valid nonzero `P_adv` and `C > 0` vanishing whenever any coordinate equals
-`1 / 27` (vacuous for `k = 0`; nonempty union of `k` hyperplanes for `k ≥ 1`,
-containing arithmetic points such as `1 / 27 = 1 / 3 ^ 3`). -/
-theorem OddPerfectABC.joint_radical_bound_poly_obstruction :
-    (∀ k : ℕ, 2 ≤ k →
-      ¬ ∃ C : ℝ, 0 < C ∧
-        ∀ (a b c : Fin k → ℕ), (∀ i, 0 < a i) → (∀ i, 0 < b i) → (∀ i, a i + b i = c i) →
-          (∀ i, Nat.Coprime (a i) (b i)) →
-          (∏ i : Fin k, (c i : ℝ)) ^ (1 - (1 : ℝ) / 4) ≤
-            C * ((∏ r ∈ (∏ i : Fin k, a i * b i * c i).primeFactors, r : ℕ) : ℝ)) ∧
-    ((∀ (k : ℕ) (η : ℝ), 0 < η →
-        ∃ (P : MvPolynomial (Fin k) ℚ) (C : ℝ), P ≠ 0 ∧ 0 < C ∧
-          ∀ (a b c : Fin k → ℕ), (∀ i, 0 < a i) → (∀ i, 0 < b i) → (∀ i, a i + b i = c i) →
-            (∀ i, Nat.Coprime (a i) (b i)) →
-            MvPolynomial.aeval (fun i ↦ (a i : ℚ) / (c i : ℚ)) P ≠ 0 →
-            (∏ i : Fin k, (c i : ℝ)) ^ (1 - η) ≤
-              C * ((∏ r ∈ (∏ i : Fin k, a i * b i * c i).primeFactors, r : ℕ) : ℝ)) →
-      ∀ (k : ℕ) (η : ℝ), 0 < η →
-        ∃ (P_adv : MvPolynomial (Fin k) ℚ) (C : ℝ), P_adv ≠ 0 ∧ 0 < C ∧
-          (∀ (a b c : Fin k → ℕ), (∀ i, 0 < a i) → (∀ i, 0 < b i) → (∀ i, a i + b i = c i) →
-            (∀ i, Nat.Coprime (a i) (b i)) →
-            MvPolynomial.aeval (fun i ↦ (a i : ℚ) / (c i : ℚ)) P_adv ≠ 0 →
-            (∏ i : Fin k, (c i : ℝ)) ^ (1 - η) ≤
-              C * ((∏ r ∈ (∏ i : Fin k, a i * b i * c i).primeFactors, r : ℕ) : ℝ)) ∧
-          (∀ x : Fin k → ℚ, (∃ i : Fin k, x i = 1 / 27) → MvPolynomial.aeval x P_adv = 0)) := by
   sorry

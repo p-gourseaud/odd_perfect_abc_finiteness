@@ -2,36 +2,30 @@
 version: "v0.4"
 
 project:
-  name: "Effective Finiteness of Restricted Odd Perfect Numbers Under the abc Conjecture and an Obstruction to Joint Radical Bounds"
+  name: "Effective Finiteness of Restricted Odd Perfect Numbers Under the abc Conjecture and Joint Radical Bounds"
   description: >-
-    Lean 4 formalization of conditional bounds and finiteness theorems for
-    restricted odd perfect numbers n = p^α m^2 (with index d = σ(m^2)/p^α and
-    no upper bound on ω(n)) under explicit abc and conjectural rational
-    multi-equation joint radical bound (JointRadicalBound) hypotheses passed as
-    theorem parameters (zero custom definitions in Challenge.lean, zero custom
-    axioms), together with an unconditional obstruction theorem for
-    JointRadicalBound. Under effective/standard abc alone (zero exceptional
-    hypersurfaces P = 0): (1) explicit bounds on m < p^α with α >= 9 and
-    p ≡ 5 (mod 12) (K(1/96)^1220, K(1/48)^113 and K(1/24)^576 for α >= 13,
-    K(1/24)^121 for α >= 17); (2) a uniform bound (existential in the
+    Lean 4 formalization of six conditional explicit-bound and finiteness
+    theorems for restricted odd perfect numbers n = p^α m^2 (with exact index
+    d = σ(m^2)/p^α and no upper bound on ω(n)) under explicit abc and
+    conjectural rational multi-equation joint radical bound
+    (JointRadicalBound) hypotheses passed as theorem parameters (zero custom
+    definitions in Challenge.lean, zero custom axioms). Under
+    effective/standard abc alone (zero exceptional hypersurfaces P = 0):
+    (1) explicit upper bounds on m < p^α with α >= 9 and p ≡ 5 (mod 12)
+    (K(1/24)^121 for α >= 17, K(1/48)^113 and K(1/24)^576 for α >= 13, and
+    K(1/96)^1220 for α >= 9); (2) a uniform bound (existential in the
     statement, constructed explicitly from R and K(1/6) in the proof) for
     rad(d) <= R under effective abc and finiteness for rad(d) <= R and
     d.primeFactors ⊆ S (any finite S ⊆ ℕ) under standard abc (all α >= 1);
     (3) a uniform bound and finiteness for α = 1, ω(d) = 2 with unbounded d,
-    rad(d), and ω(n); (4) explicit radical bounds (K(1/480)^317 for e_0 = 1 and
-    max(9^21 * max(K(1/24),1)^33, max(K(1/96),1)^169) for e_0 = 4), uniform
-    bounds, and finiteness for α = 1, ω(d) = 3, e_0 ∈ {1, 4}; and (5) a
-    self-contained effective abc bound n < K(ε)^(48/(6-11ε)) (0 < ε < 6/11) on
-    α = 1, m < p (complementing Patrick Brown's unformalized 2016 arXiv
-    preprint proving p < m unconditionally). Under the stronger conjectural
-    hypothesis JointRadicalBound: (6) uniform bounds for all bounded
-    ω(d) <= K_d strata (all α >= 1) and (7) uniform bounds for α = 5, m < p^5
-    and m < p^8 outside existentially quantified nonzero rational polynomial
-    hypersurfaces P = 0. Finally, (8) proves unconditionally that a polynomial
-    exclusion P = 0 is strictly necessary in JointRadicalBound for all k >= 2
-    (at η = 1/4) and cannot be eliminated by any black-box deduction (via
-    adversarial multiplication by ∏_i (27 X_i - 1), vacuous at k = 0 and
-    nonempty for all k >= 1).
+    rad(d), and ω(n); and (4) explicit radical bounds (K(1/480)^317 for
+    e_0 = 1 and max(9^21 * max(K(1/24),1)^33, max(K(1/96),1)^169) for
+    e_0 = 4), uniform bounds, and finiteness for α = 1, ω(d) = 3, e_0 ∈ {1, 4}.
+    Under the stronger conjectural hypothesis JointRadicalBound: (5) uniform
+    bounds for all bounded ω(d) <= K_d strata (all α >= 1) outside five
+    existentially quantified nonzero rational polynomial loci; and (6) uniform
+    bounds for α = 5, m < p^5 and m < p^8 outside an existentially quantified
+    nonzero Euler-preimage polynomial locus (arbitrary ω(d) and ω(n)).
   authors:
     - name: "Pierre Gourseaud"
       github: "p-gourseaud"
@@ -47,7 +41,7 @@ classification:
   msc2020: ["11A25", "11D61", "11D75"]
 
 sources:
-  - title: "p-gourseaud/perfect-number: Conditional abc/JointRadicalBound finiteness theorems and P = 0 obstruction for odd perfect numbers"
+  - title: "p-gourseaud/perfect-number: Conditional abc and JointRadicalBound finiteness theorems for odd perfect numbers"
     authors:
       - "Pierre Gourseaud"
     id: "https://github.com/p-gourseaud/perfect-number/tree/4052bacd2a9ae9ff846afbbbeb94563521c83ebd"
@@ -57,7 +51,7 @@ sources:
       files strategy/Strategy/Proofs/{LockBProductMiracleAndVoletA,
       SmallEulerPowerBounds, LockCOmegaTwoComplete,
       LockCEoOneOmegaThreeB5Complete, LockCOmegaThreeEoFourAllQ0Complete,
-      DrisNarrowBandTight, LockCJointRadical, LockCEoOneAllKComplete,
+      LockCJointRadical, LockCEoOneAllKComplete,
       LockBAlphaFiveJointRadical}.lean; also archived in v1.0.0 at
       https://doi.org/10.5281/zenodo.25443766
     relationship: adapts
@@ -65,30 +59,30 @@ sources:
     author_endorsement: participated
     note: >-
       Earlier Lean 4 development by Pierre Gourseaud where these conditional
-      abc / JointRadicalBound finiteness theorems and the P = 0 obstruction
-      first appeared. The present repository
-      (p-gourseaud/odd_perfect_abc_finiteness) extracts their standalone
-      author-written dependency closure (68 modules, of which 63 are directly
-      consumed by the eight compared proofs; zero third-party submodules or
-      open-conjecture sorrys) and restates all eight main theorems directly
-      over standard Mathlib definitions (zero custom definitions in
-      Challenge.lean) for standalone lake comparator and Palomar verification.
-      Literature checked against the background sources listed below; no claim
-      of exhaustive literature coverage beyond these cited works is made.
+      abc and JointRadicalBound finiteness theorems first appeared. The present
+      repository (p-gourseaud/odd_perfect_abc_finiteness) extracts their
+      standalone author-written dependency closure (68 submodules under
+      OddPerfectABC/, of which 63 are directly consumed by the six compared
+      proofs; zero third-party submodules or open-conjecture sorrys) and
+      restates all six main theorems directly over standard Mathlib definitions
+      (zero custom definitions in Challenge.lean) for standalone lake comparator
+      and Palomar verification. Literature checked against the background
+      sources listed below; no claim of exhaustive literature coverage beyond
+      these cited works is made.
   - title: "Tractatus de numerorum doctrina capita XVI, quae supersunt"
     authors:
       - "Leonhard Euler"
     type: book
     location: "Commentationes Arithmeticae Collectae, Vol. 2 (1849), 503–575 (Eneström E792)"
     relationship: background
-    note: "Canonical form n = p^α m^2 (p ≡ α ≡ 1 mod 4, gcd(p, m) = 1) of odd perfect numbers; formalized and used throughout."
+    note: "Canonical form n = p^α m^2 (p ≡ α ≡ 1 mod 4, gcd(p, m) = 1) of odd perfect numbers; formalized and used in Theorems 1–6."
   - title: "Sur les nombres dits de Hamilton / Note on odd perfect numbers"
     authors:
       - "James Joseph Sylvester"
     type: paper
     location: "C. R. Acad. Sci. Paris 106 (1888), 403–405, 522–526"
     relationship: background
-    note: "Established 105 ∤ n and ω(n) >= 5 for odd perfect numbers; formalized and used in Theorems 2–6."
+    note: "Established 105 ∤ n and ω(n) >= 5 for odd perfect numbers; formalized and used in Theorems 2–5."
   - title: "Verschärfung der notwendigen Bedingungen für die Existenz von ungeraden vollkommenen Zahlen"
     authors:
       - "Ullrich Kühnel"
@@ -96,7 +90,7 @@ sources:
     type: paper
     location: "Math. Z. 52 (1949), 202–211"
     relationship: background
-    note: "Established ω(n) >= 6 for odd perfect numbers; formalized via decide-checked finite tables and used in Theorems 3, 4, and 6."
+    note: "Established ω(n) >= 6 for odd perfect numbers; formalized via decide-checked finite tables and used in Theorems 3, 4, and 5."
   - title: "An upper bound for odd perfect numbers"
     authors:
       - "Pace P. Nielsen"
@@ -104,7 +98,7 @@ sources:
     type: paper
     location: "Integers 3 (2003), #A14"
     relationship: background
-    note: "Established n < 2^(4^ω(n)) for odd perfect numbers; formalized and used in Theorem 6."
+    note: "Established n < 2^(4^ω(n)) for odd perfect numbers; formalized and used in Theorem 5."
   - title: "On prime factors of odd perfect numbers"
     authors:
       - "Peter Acquaah"
@@ -113,7 +107,7 @@ sources:
     type: paper
     location: "Int. J. Number Theory 8(6) (2012), 1537–1540"
     relationship: background
-    note: "Proved P_1(n)^3 < 3n for odd perfect numbers; formalized and used in Theorems 2–6."
+    note: "Proved P_1(n)^3 < 3n for odd perfect numbers; formalized and used in Theorems 2–5."
   - title: "The abundancy index of divisors of odd perfect numbers"
     authors:
       - "Jose Arnaldo B. Dris"
@@ -161,9 +155,9 @@ sources:
     location: "arXiv:1602.01591 [math.NT] (2016 preprint)"
     relationship: background
     note: >-
-      Unformalized preprint proving p < m unconditionally (settling α = 1 of
-      Dris's conjecture); Theorem 5 here provides a self-contained Lean 4
-      effective abc bound on α = 1, m < p without invoking Brown's preprint.
+      Preprint proving p < m unconditionally (settling α = 1 of Dris's
+      conjecture) and partial cases of p^α < m; Theorems 1 and 6 here establish
+      conditional bounds in the open α >= 9 (p ≡ 5 mod 12) and α = 5 regimes.
   - title: "On the index of odd perfect numbers"
     authors:
       - "Luis H. Gallardo"
@@ -200,9 +194,10 @@ related_formalizations:
     note: >-
       Parent repository by the same author where these proofs first appeared
       (commit 4052bacd2a9ae9ff846afbbbeb94563521c83ebd). This standalone
-      repository extracts their author-written dependency closure (68 modules,
-      63 directly used by the eight compared proofs) and restates all eight
-      main theorems over standard Mathlib definitions in Challenge.lean.
+      repository extracts their author-written dependency closure (68
+      submodules under OddPerfectABC/, 63 directly used by the six compared
+      proofs) and restates all six main theorems over standard Mathlib
+      definitions in Challenge.lean.
   - id: "https://github.com/p-gourseaud/odd_perfect_radical_pow_eight_tight"
     relationship: other
     note: >-
@@ -212,26 +207,23 @@ related_formalizations:
 
 status:
   scope: >-
-    Complete Lean 4 formalization of eight statements expressed directly over
-    standard Mathlib definitions (269 lines in Challenge.lean, zero custom
-    definitions, zero global axioms): (1) explicit effective abc bounds on
-    m < p^α with α >= 9 and p ≡ 5 (mod 12); (2) existential uniform bound
+    Complete Lean 4 formalization of six statements expressed directly over
+    standard Mathlib definitions (215 lines in Challenge.lean, zero custom
+    definitions, zero global axioms): (1) explicit effective abc upper bounds
+    on m < p^α with α >= 9 and p ≡ 5 (mod 12); (2) existential uniform bound
     (constructed explicitly from R and K(1/6) in the proof) for rad(d) <= R
     under effective abc, plus finiteness for rad(d) <= R and d.primeFactors ⊆ S
     (any finite S ⊆ ℕ) under standard abc (all α >= 1); (3) uniform bound and
     finiteness for α = 1, ω(d) = 2 under abc; (4) explicit radical bounds
     (N = 480 for e_0 = 1; N ∈ {24, 96} for e_0 = 4), uniform bounds, and
-    finiteness for α = 1, ω(d) = 3, e_0 ∈ {1, 4} under abc; (5) self-contained
-    effective abc bound on α = 1, m < p (without invoking Brown's unformalized
-    2016 preprint); (6) uniform bounds for all bounded ω(d) <= K_d strata
-    (all α >= 1) under conjectural rational JointRadicalBound outside five
-    existentially quantified nonzero polynomial loci; (7) uniform bounds for
-    α = 5, m < p^5 and m < p^8 under JointRadicalBound outside a nonzero
-    Euler-preimage polynomial locus; and (8) unconditional strict necessity of
-    P = 0 for k >= 2 (η = 1/4) together with adversarial black-box vanishing
-    P ↦ P * ∏_i (27 X_i - 1) (vacuous at k = 0, nonempty for k >= 1). All
-    conditional hypotheses are explicit theorem parameters; the odd perfect
-    number conjecture itself remains open and is not claimed.
+    finiteness for α = 1, ω(d) = 3, e_0 ∈ {1, 4} under abc; (5) uniform bounds
+    for all bounded ω(d) <= K_d strata (all α >= 1) under conjectural rational
+    JointRadicalBound outside five existentially quantified nonzero polynomial
+    loci; and (6) uniform bounds for α = 5, m < p^5 and m < p^8 under
+    JointRadicalBound outside a nonzero Euler-preimage polynomial locus
+    (arbitrary ω(d) and ω(n)). All conditional hypotheses are explicit theorem
+    parameters; the odd perfect number conjecture itself remains open and is
+    not claimed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -259,22 +251,12 @@ status:
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
-    - declaration: "OddPerfectABC.dris_narrow_band_abc"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-      comparator_config: "comparator.json"
     - declaration: "OddPerfectABC.bounded_omega_d_of_joint_radical"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
       comparator_config: "comparator.json"
     - declaration: "OddPerfectABC.lock_b_alpha_five_of_joint_radical"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-      comparator_config: "comparator.json"
-    - declaration: "OddPerfectABC.joint_radical_bound_poly_obstruction"
       file: "Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -295,24 +277,24 @@ automation:
         hardware: "local Linux workstation + API inference"
       prompting_notes: >-
         Iterative development combining classical prerequisites actually used
-        by the eight proofs: Euler's canonical form (Theorems 1–7); Sylvester's
-        105 ∤ n and ω(n) >= 5 via decide-checked tables, ZMod arithmetic, and
-        Bang–Zsigmondy lemmas (Theorems 2–6); Touchard, Acquaah–Konyagin,
-        Grün–Perisastri–Norton, Steuerwald/even-exponent obstructions, and
-        Zelinsky–Roberts; Kühnel's ω(n) >= 6 proved via decide-checked finite
-        tables of candidate prime-factor configurations and ZMod congruences
-        yielding m >= 984555 and n >= 10^17 (Theorems 3, 4, and 6); and
-        Nielsen's upper bound n < 2^(4^ω(n)) (Theorem 6). Key conditional proof
+        by the six compared proofs: Euler's canonical form and Steuerwald
+        exclusions (Theorems 1–6); even-exponent obstructions (Theorems 1, 3,
+        5, and 6); Sylvester's 105 ∤ n and ω(n) >= 5 via decide-checked tables,
+        ZMod arithmetic, and Bang–Zsigmondy lemmas, Acquaah–Konyagin,
+        Grün–Perisastri–Norton, and Nagell–Ljunggren (Theorems 2–5); Touchard
+        and Zelinsky–Roberts (Theorem 3); Kühnel's ω(n) >= 6 proved via
+        decide-checked finite tables of candidate prime-factor configurations
+        and ZMod congruences (Theorems 3, 4, and 5), with tightened lower
+        bounds m >= 984555 and n >= 10^17 (Theorems 3 and 5); and Nielsen's
+        upper bound n < 2^(4^ω(n)) (Theorem 5). Key conditional proof
         mechanisms include Euler's totient theorem (Nat.ModEq.pow_totient) for
         excluding e_q = 1 when p ≡ 2 (mod 3) in Theorem 1, parametric Euler-abc
         and Universal Product Miracle coupling, per-component geometric-sum abc
         bounds at ε = 1/6, 3-term Goormaghtigh abc at ε ∈ {1/24, 1/239},
         modular splits at N = 480 and N ∈ {24, 96}, decide-checked small
-        arithmetic/modular case tables, multi-equation JointRadicalBound
-        systems over MvPolynomial (Fin k) Q, and the diagonal 2^(2s)
-        counterexample and adversarial witness P * ∏_i (27 X_i - 1) for the
-        P = 0 obstruction — all under strict zero-sorry and standard-axiom
-        invariants.
+        arithmetic/modular case tables, and multi-equation JointRadicalBound
+        systems over MvPolynomial (Fin k) Q — all under strict zero-sorry and
+        standard-axiom invariants.
   spend_usd: "subscription-based"
   notes: >-
     Developed by Pierre Gourseaud with substantial AI assistance (Gemini 4 via
@@ -323,18 +305,19 @@ automation:
 fidelity:
   divergences: >-
     Minor formalization conventions relative to the informal exposition:
-    (1) Theorems 2, 3, 4 (on n), 6, and 7 state existential uniform bounds
+    (1) Theorems 2, 3, 4 (on n), 5, and 6 state existential uniform bounds
     ∃ B : ℕ in Challenge.lean (while the proofs in Solution construct B
-    explicitly from K, R, or JointRadicalBound); Theorems 1, 4 (on rad(d)),
-    and 5 expose explicit closed-form bounds directly in Challenge.lean.
-    (2) In Theorem 2, S : Finset ℕ is any finite set of natural numbers, and
-    finiteness for d.primeFactors ⊆ S is stated under standard abc.
-    (3) Theorem 5 states an effective abc bound on α = 1, m < p without
-    invoking Patrick Brown's unformalized 2016 preprint proving p < m
-    unconditionally.
-    (4) Theorem 8(ii) quantifies over all k : ℕ (vacuous at k = 0, nonempty
-    for all k >= 1).
-    (5) Statements in Challenge.lean use Euler parameters (p, α, m) directly
+    explicitly from K, R, or JointRadicalBound); Theorem 1 and Theorem 4 (on
+    rad(d)) expose explicit closed-form bounds directly in Challenge.lean.
+    (2) In Theorem 2, S : Finset ℕ is any finite set of natural numbers (since
+    d.primeFactors contains only primes, this is equivalent to restricting to
+    primes), and finiteness for d.primeFactors ⊆ S is stated under standard abc.
+    (3) For every odd perfect number n = p^α m^2, p^α ∣ σ₁(m^2) holds
+    automatically, so the natural-number quotient ArithmeticFunction.sigma 1
+    (m ^ 2) / p ^ α is exact; in mixPt of Theorem 5, q_0 >= 3 and g >= 1
+    ensure natural subtraction g * (q_0 - 1) - 1 never truncates and division
+    by p is exact.
+    (4) Statements in Challenge.lean use Euler parameters (p, α, m) directly
     over standard Mathlib definitions rather than the parent repository's
     internal OddPerfectParams structure (connected via uniqueness of Euler's
     decomposition in OddPerfectABC.lean).
@@ -343,7 +326,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Statement surface (Challenge.lean, 269 lines, zero custom definitions)
+    Statement surface (Challenge.lean, 215 lines, zero custom definitions)
     audited manually by the author for exact fidelity to standard Mathlib
     definitions; proofs verified mechanically by Lean's default kernel,
     NanoDa, and con-ron via ./scripts/verify-comparator.sh (lake comparator,
@@ -353,7 +336,7 @@ review:
 alignment:
   namespace: "OddPerfectABC"
   statements:
-    - source: "Theorem 1: elimination of m < p^α for α >= 9, p ≡ 5 (mod 12) under effective abc"
+    - source: "Theorem 1: explicit effective abc upper bounds for m < p^α with α >= 9 and p ≡ 5 (mod 12)"
       lean: "OddPerfectABC.lock_b_p_mod_three_eq_two"
       module: "Solution"
       status: "proved"
@@ -363,36 +346,26 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Existential uniform bound ∃ B : ℕ (explicitly constructed from R and K(1/6) in the proof) under effective abc for rad(d) <= R, and finiteness for rad(d) <= R and d.primeFactors ⊆ S (any S : Finset ℕ) under standard abc, all α >= 1."
-    - source: "Theorem 3: uniform bound and finiteness of α = 1, ω(d) = 2 under abc"
+    - source: "Theorem 3: uniform bound and finiteness for α = 1, ω(d) = 2 under abc"
       lean: "OddPerfectABC.alpha_one_omega_two_finite"
       module: "Solution"
       status: "proved"
       note: "No bound on d, rad(d), or ω(n); existential uniform bound (explicitly constructed in the proof) and finiteness under effective abc, and finiteness under standard abc."
-    - source: "Theorem 4: explicit radical bounds and finiteness of α = 1, ω(d) = 3, e_0 ∈ {1, 4} under abc"
+    - source: "Theorem 4: explicit radical bounds and finiteness for α = 1, ω(d) = 3, e_0 ∈ {1, 4} under abc"
       lean: "OddPerfectABC.alpha_one_omega_three_e0_one_four_finite"
       module: "Solution"
       status: "proved"
       note: "Explicit radical bounds at N = 480 (e_0 = 1) and N ∈ {24, 96} (e_0 = 4) directly in Challenge.lean, plus existential uniform bounds B_1, B_4 and finiteness for all q_0 and g >= 1."
-    - source: "Theorem 5: independent effective abc bound on α = 1, m < p"
-      lean: "OddPerfectABC.dris_narrow_band_abc"
-      module: "Solution"
-      status: "proved"
-      note: "Self-contained Lean 4 explicit bound n < K(ε)^(48/(6-11ε)) for 0 < ε < 6/11 and specializations without invoking Brown's unformalized 2016 preprint."
-    - source: "Theorem 6: closure of ω(d) <= K_d (all α >= 1) under conjectural rational JointRadicalBound"
+    - source: "Theorem 5: uniform bounds for ω(d) <= K_d (all α >= 1) outside five polynomial loci under conjectural rational JointRadicalBound"
       lean: "OddPerfectABC.bounded_omega_d_of_joint_radical"
       module: "Solution"
       status: "proved"
       note: "Existential uniform bound B(K_d) outside five existentially quantified families of nonzero rational polynomials."
-    - source: "Theorem 7: closure of α = 5, m < p^5 and m < p^8 under conjectural rational JointRadicalBound"
+    - source: "Theorem 6: uniform bounds for α = 5, m < p^5 and m < p^8 outside a polynomial locus under conjectural rational JointRadicalBound"
       lean: "OddPerfectABC.lock_b_alpha_five_of_joint_radical"
       module: "Solution"
       status: "proved"
       note: "Existential uniform bounds B_5 and B_8 outside a nonzero Euler-preimage polynomial family, with arbitrary ω(d) and ω(n)."
-    - source: "Theorem 8: strict necessity and adversarial black-box obstruction of P = 0 for k >= 2"
-      lean: "OddPerfectABC.joint_radical_bound_poly_obstruction"
-      module: "Solution"
-      status: "proved"
-      note: "Unconditional diagonal counterexample at η = 1/4 for k >= 2, and adversarial vanishing witness P * ∏_i (27 X_i - 1) for all k : ℕ (vacuous at k = 0, nonempty for k >= 1)."
 
 acknowledgements: >-
   Built on Lean 4, Mathlib, lake comparator, and PalomarRegistry/PalomarTemplate.

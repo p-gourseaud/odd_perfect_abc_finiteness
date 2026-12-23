@@ -14,17 +14,15 @@ public import OddPerfectABC.Strategy.Proofs.SmallEulerPowerBounds
 public import OddPerfectABC.Strategy.Proofs.LockCOmegaTwoComplete
 public import OddPerfectABC.Strategy.Proofs.LockCEoOneOmegaThreeB5Complete
 public import OddPerfectABC.Strategy.Proofs.LockCOmegaThreeEoFourAllQ0Complete
-public import OddPerfectABC.Strategy.Proofs.DrisNarrowBandTight
-public import OddPerfectABC.Strategy.Proofs.LockCJointRadical
 public import OddPerfectABC.Strategy.Proofs.LockCEoOneAllKComplete
 public import OddPerfectABC.Strategy.Proofs.LockBAlphaFiveJointRadical
 
 /-!
 # Effective Finiteness of Restricted Odd Perfect Numbers Under the `abc` Conjecture
-# and an Obstruction to Joint Radical Bounds
+# and Joint Radical Bounds
 
 Root library module connecting the pruned conditional proof closure in
-`OddPerfectABC/` (extracted from `p-gourseaud/perfect-number`) to the eight
+`OddPerfectABC/` (extracted from `p-gourseaud/perfect-number`) to the six
 pure-Mathlib statements advertised in `Challenge.lean` and re-exported in
 `Solution.lean` for `lake comparator` verification.
 -/
@@ -295,34 +293,6 @@ theorem alpha_one_omega_three_e0_one_four_finite_proof :
       ⟨q₀, by rwa [hPmeq], by rwa [hpeq, hPmeq], by rwa [hPmeq]⟩
     simpa only [Assumptions.radical, hPidx, pow_one] using hlt
 
-theorem dris_narrow_band_abc_proof
-    (K : ℝ → ℝ)
-    (hABC : ∀ ε : ℝ, 0 < ε → 0 < K ε ∧
-      ∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
-        (c : ℝ) < K ε * ((∏ r ∈ (a * b * c).primeFactors, r : ℕ) : ℝ) ^ (1 + ε))
-    (n p m : ℕ) (hodd : Odd n) (hperf : Nat.Perfect n)
-    (hp : Nat.Prime p) (hcop : Nat.Coprime p m) (_hp4 : p % 4 = 1)
-    (hn : n = p * m ^ 2) (hm_lt : m < p) :
-    ∃ q ∈ m.primeFactors,
-      8 ≤ m.factorization q ∧
-      (∀ ε : ℝ, 0 < ε → ε < 6 / 11 →
-        (q : ℝ) ^ (2 * m.factorization q) < K ε ^ (16 / (6 - 11 * ε)) ∧
-        (n : ℝ) < K ε ^ (48 / (6 - 11 * ε))) ∧
-      (q : ℝ) ^ (2 * m.factorization q) < K (2 / 11) ^ 4 ∧
-      (n : ℝ) < K (2 / 11) ^ 12 ∧
-      (28561 : ℝ) < K (2 / 11) ∧
-      (q : ℝ) ^ (2 * m.factorization q) < K (4 / 11) ^ 8 ∧
-      (n : ℝ) < K (4 / 11) ^ 24 ∧
-      (q : ℝ) ^ (2 * m.factorization q) < K (1 / 2) ^ 32 ∧
-      (n : ℝ) < K (1 / 2) ^ 96 := by
-  obtain ⟨P, hpeq, hαeq, hPmeq, _, _⟩ :=
-    canonical_params_of_euler_decomp hodd hperf hp hcop (by decide : Odd 1) (by simpa using hn)
-  obtain ⟨q, hq_mem, _, hrest⟩ :=
-    Strategy.Proofs.dris_narrow_band_effective_abc_tight K hABC n hodd hperf P hαeq
-      (by rwa [hpeq, hPmeq])
-  rw [hPmeq] at hq_mem hrest
-  exact ⟨q, hq_mem, hrest⟩
-
 theorem bounded_omega_d_of_joint_radical_proof
     (hJ : ∀ (k : ℕ) (η : ℝ), 0 < η →
       ∃ (P : MvPolynomial (Fin k) ℚ) (C : ℝ), P ≠ 0 ∧ 0 < C ∧
@@ -513,34 +483,5 @@ theorem lock_b_alpha_five_of_joint_radical_proof
   have hres := hbound n hodd hperf P hαeq hPne
   rw [hpeq, hPmeq] at hres
   exact hres
-
-theorem joint_radical_bound_poly_obstruction_proof :
-    (∀ k : ℕ, 2 ≤ k →
-      ¬ ∃ C : ℝ, 0 < C ∧
-        ∀ (a b c : Fin k → ℕ),
-          (∀ i, 0 < a i) → (∀ i, 0 < b i) → (∀ i, a i + b i = c i) →
-          (∀ i, Nat.Coprime (a i) (b i)) →
-          (∏ i : Fin k, (c i : ℝ)) ^ (1 - (1 : ℝ) / 4) ≤
-            C * ((∏ r ∈ (∏ i : Fin k, a i * b i * c i).primeFactors, r : ℕ) : ℝ)) ∧
-    ((∀ (k : ℕ) (η : ℝ), 0 < η →
-        ∃ (P : MvPolynomial (Fin k) ℚ) (C : ℝ), P ≠ 0 ∧ 0 < C ∧
-          ∀ (a b c : Fin k → ℕ),
-            (∀ i, 0 < a i) → (∀ i, 0 < b i) → (∀ i, a i + b i = c i) →
-            (∀ i, Nat.Coprime (a i) (b i)) →
-            MvPolynomial.aeval (fun i ↦ (a i : ℚ) / (c i : ℚ)) P ≠ 0 →
-            (∏ i : Fin k, (c i : ℝ)) ^ (1 - η) ≤
-              C * ((∏ r ∈ (∏ i : Fin k, a i * b i * c i).primeFactors, r : ℕ) : ℝ)) →
-      ∀ (k : ℕ) (η : ℝ), 0 < η →
-        ∃ (P_adv : MvPolynomial (Fin k) ℚ) (C : ℝ), P_adv ≠ 0 ∧ 0 < C ∧
-          (∀ (a b c : Fin k → ℕ),
-            (∀ i, 0 < a i) → (∀ i, 0 < b i) → (∀ i, a i + b i = c i) →
-            (∀ i, Nat.Coprime (a i) (b i)) →
-            MvPolynomial.aeval (fun i ↦ (a i : ℚ) / (c i : ℚ)) P_adv ≠ 0 →
-            (∏ i : Fin k, (c i : ℝ)) ^ (1 - η) ≤
-              C * ((∏ r ∈ (∏ i : Fin k, a i * b i * c i).primeFactors, r : ℕ) : ℝ)) ∧
-          (∀ x : Fin k → ℚ, (∃ i : Fin k, x i = 1 / 27) →
-            MvPolynomial.aeval x P_adv = 0)) :=
-  ⟨fun k hk ↦ Strategy.Proofs.jointRadicalBound_requires_poly_for_k_ge_two k hk,
-   fun hJ k _ hη ↦ Strategy.Proofs.jointRadicalBound_blackbox_adversarial_vanishing hJ k hη⟩
 
 end OddPerfectABC.Internal

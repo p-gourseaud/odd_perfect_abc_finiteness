@@ -6,10 +6,8 @@
     "OddPerfectABC.bounded_radical_index",
     "OddPerfectABC.alpha_one_omega_two_finite",
     "OddPerfectABC.alpha_one_omega_three_e0_one_four_finite",
-    "OddPerfectABC.dris_narrow_band_abc",
     "OddPerfectABC.bounded_omega_d_of_joint_radical",
-    "OddPerfectABC.lock_b_alpha_five_of_joint_radical",
-    "OddPerfectABC.joint_radical_bound_poly_obstruction"
+    "OddPerfectABC.lock_b_alpha_five_of_joint_radical"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
