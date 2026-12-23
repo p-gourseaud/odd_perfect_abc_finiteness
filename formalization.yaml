@@ -285,16 +285,20 @@ automation:
         and Zelinsky–Roberts (Theorem 3); Kühnel's ω(n) >= 6 proved via
         decide-checked finite tables of candidate prime-factor configurations
         and ZMod congruences (Theorems 3, 4, and 5), with tightened lower
-        bounds m >= 984555 and n >= 10^17 (Theorems 3 and 5); and Nielsen's
-        upper bound n < 2^(4^ω(n)) (Theorem 5). Key conditional proof
+        bounds m >= 984555 (Theorems 3 and 5) and n >= 10^17 (Theorem 3); and
+        Nielsen's upper bound n < 2^(4^ω(n)) (Theorem 5, α >= 5 branch). Key
+        conditional proof
         mechanisms include Euler's totient theorem (Nat.ModEq.pow_totient) for
         excluding e_q = 1 when p ≡ 2 (mod 3) in Theorem 1, parametric Euler-abc
         and Universal Product Miracle coupling, per-component geometric-sum abc
         bounds at ε = 1/6, 3-term Goormaghtigh abc at ε ∈ {1/24, 1/239},
         modular splits at N = 480 and N ∈ {24, 96}, decide-checked small
         arithmetic/modular case tables, and multi-equation JointRadicalBound
-        systems over MvPolynomial (Fin k) Q — all under strict zero-sorry and
-        standard-axiom invariants.
+        systems over MvPolynomial (Fin k) Q (indexed by d.primeFactors with
+        auxiliary Euler/v-prime/mixed equations in Theorem 5, and by the Euler
+        equation plus the Euler-preimage set S_p with |S_p| <= 5 and a
+        rad(m)-based joint-radical bound in Theorem 6) — all under strict
+        zero-sorry and standard-axiom invariants.
   spend_usd: "subscription-based"
   notes: >-
     Developed by Pierre Gourseaud with substantial AI assistance (Gemini 4 via
